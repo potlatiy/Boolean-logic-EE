@@ -8,6 +8,10 @@ The bot classifies a text message as spam or not using nothing but Boolean algeb
 
 ## How the bot thinks
 
+The full explanation of the bot's thinking model (perception → reasoning → action), with the truth table filled with real messages, worked examples and where the model breaks, is in [docs/thinking-model.md](docs/thinking-model.md). Figure 2 ([results/logic_circuit.png](results/logic_circuit.png)) draws it as a logic circuit:
+
+![The bot's thinking model as a logic circuit](results/logic_circuit.png)
+
 **1. Encoding.** Each message is reduced to yes/no bits ([features.py](features.py)):
 
 | Var | Question |
@@ -36,12 +40,25 @@ FN = A - P          # A \ P
 TN = U - (A | P)    # U \ (A ∪ P)
 ```
 
+## Short version for the essay
+
+[ee_bot.py](ee_bot.py) is the whole bot in about 80 lines, short enough to print in the essay: the four feature questions, the one-line rule, and a Telegram handler that replies with the working, for example:
+
+```
+K=1  L=0  N=1  C=1
+Spam = K ∧ (L ∨ N ∨ C) = 1 ∧ (0 ∨ 1 ∨ 1) = 1
+Verdict: SPAM 🚫
+```
+
+It makes exactly the same decisions as the full project. `tests/test_ee_bot.py` checks this on all 5,574 messages. Run it the same way as the full bot: `python ee_bot.py`.
+
 ## Results
 
 `python experiment.py` writes everything to [results/](results/):
 
 - [results/report.md](results/report.md): all the tables. These are the dataset, how often each feature fires, the 16-row truth table with the number of messages in each row, the outcome sets, the metrics, a check on distinct messages only, and example errors.
 - [results/venn.png](results/venn.png): Figure 1, the Venn diagram of A and P.
+- [results/logic_circuit.png](results/logic_circuit.png): Figure 2, the thinking model as a logic circuit (made by `python draw_circuit.py`).
 - [results/misclassified.csv](results/misclassified.csv): every false positive and false negative, with its bits.
 - [results/metrics.json](results/metrics.json): the raw numbers.
 
