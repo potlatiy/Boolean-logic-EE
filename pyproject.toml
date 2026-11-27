@@ -1,0 +1,9 @@
+[project]
+name = "boolean-logic-ee"
+version = "1.0.0"
+description = "A spam-classifying Telegram bot whose whole decision process is one Boolean expression."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

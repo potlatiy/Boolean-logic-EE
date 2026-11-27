@@ -1,0 +1,437 @@
+rule,outcome,line,label,K,L,N,C,U,text
+main,FP,179,ham,1,0,0,1,0,"Turns out my friends are staying for the whole show and won't be back til ~ &lt;#&gt; , so feel free to go ahead and smoke that $ &lt;#&gt;  worth"
+main,FP,660,ham,1,1,0,0,0,"It doesnt make sense to take it there unless its free. If you need to know more, wikipedia.com"
+main,FP,2380,ham,1,1,0,0,0,"Hi, Mobile no.  &lt;#&gt;  has added you in their contact list on www.fullonsms.com It s a great place to send free sms to people For more visit fullonsms.com"
+main,FP,4730,ham,1,1,0,0,1,I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;
+main,FP,4774,ham,1,1,0,0,0,"Hi, Mobile no.  &lt;#&gt;  has added you in their contact list on www.fullonsms.com It s a great place to send free sms to people For more visit fullonsms.com"
+main,FN,55,spam,0,0,0,0,1,SMS. ac Sptv: The New Jersey Devils and the Detroit Red Wings play Ice Hockey. Correct or Incorrect? End? Reply END SPTV
+main,FN,69,spam,0,0,0,0,0,"Did you hear about the new ""Divorce Barbie""? It comes with all of Ken's stuff!"
+main,FN,136,spam,0,0,1,1,0,Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur mob? Join the UK's largest Dogging Network bt Txting GRAVEL to 69888! Nt. ec2a. 31p.msg@150p
+main,FN,160,spam,0,0,1,0,0,Customer service annoncement. You have a New Years delivery waiting for you. Please call 07046744435 now to arrange delivery
+main,FN,165,spam,0,1,1,0,1,-PLS STOP bootydelious (32/F) is inviting you to be her friend. Reply YES-434 or NO-434 See her: www.SMS.ac/u/bootydelious STOP? Send STOP FRND to 62468
+main,FN,166,spam,0,0,0,0,0,"BangBabes Ur order is on the way. U SHOULD receive a Service Msg 2 download UR content. If U do not, GoTo wap. bangb. tv on UR mobile internet/service menu"
+main,FN,192,spam,0,1,0,0,0,Are you unique enough? Find out from 30th August. www.areyouunique.co.uk
+main,FN,228,spam,1,0,0,0,1,"Will u meet ur dream partner soon? Is ur career off 2 a flyng start? 2 find out free, txt HORO followed by ur star sign, e. g. HORO ARIES"
+main,FN,241,spam,0,0,1,0,0,U 447801259231 have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094597
+main,FN,271,spam,1,0,0,0,0,Ringtone Club: Get the UK singles chart on your mobile each week and choose any top quality ringtone! This message is free of charge.
+main,FN,297,spam,1,0,0,0,1,T-Mobile customer you may now claim your FREE CAMERA PHONE upgrade & a pay & go sim card for your loyalty. Call on 0845 021 3680.Offer ends 28thFeb.T&C's apply
+main,FN,306,spam,0,1,0,0,1,"SMS. ac Blind Date 4U!: Rodds1 is 21/m from Aberdeen, United Kingdom. Check Him out http://img. sms. ac/W/icmb3cktz8r7!-4 no Blind Dates send HIDE"
+main,FN,334,spam,0,0,0,1,0,Call Germany for only 1 pence per minute! Call from a fixed line via access number 0844 861 85 85. No prepayment. Direct access!
+main,FN,369,spam,0,1,1,0,0,Here is your discount code RP176781. To stop further messages reply stop. www.regalportfolio.co.uk. Customer Services 08717205546
+main,FN,464,spam,1,0,0,0,1,"UpgrdCentre Orange customer, you may now claim your FREE CAMERA PHONE upgrade for your loyalty. Call now on 0207 153 9153. Offer ends 26th July. T&C's apply. Opt-out available"
+main,FN,475,spam,0,0,1,1,0,Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur Mob? Join the UK's largest Dogging Network by txting MOAN to 69888Nyt. ec2a. 31p.msg@150p
+main,FN,519,spam,0,1,0,0,0,Your credits have been topped up for http://www.bubbletext.com Your renewal Pin is tgxxrz
+main,FN,530,spam,1,0,0,0,0,You will recieve your tone within the next 24hrs. For Terms and conditions please see Channel U Teletext Pg 750
+main,FN,532,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07815296484 shows 800 un-redeemed S.I.M. points. Call 08718738001 Identifier Code 41782 Expires 18/11/04 
+main,FN,594,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07753741225 shows 800 un-redeemed S. I. M. points. Call 08715203677 Identifier Code: 42478 Expires 24/10/04
+main,FN,599,spam,0,0,0,0,0,You have an important customer service announcement. Call FREEPHONE 0800 542 0825 now!
+main,FN,649,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08715203694 Identifier Code: 40533 Expires 31/10/04
+main,FN,661,spam,0,0,1,0,0,88800 and 89034 are premium phone services call 08718711108
+main,FN,673,spam,0,0,1,0,1,"SMS. ac sun0819 posts HELLO:""You seem cool, wanted to say hi. HI!!!"" Stop? Send STOP to 62468"
+main,FN,685,spam,0,0,1,0,0,Hi I'm sue. I am 20 years old and work as a lapdancer. I love sex. Text me live - I'm i my bedroom now. text SUE to 89555. By TextOperator G2 1DA 150ppmsg 18+
+main,FN,714,spam,0,0,1,1,0,08714712388 between 10am-7pm Cost 10p
+main,FN,732,spam,0,0,0,0,0,Email AlertFrom: Jeri StewartSize: 2KBSubject: Low-cost prescripiton drvgsTo listen to email call 123
+main,FN,749,spam,0,0,1,1,0,U are subscribed to the best Mobile Content Service in the UK for £3 per 10 days until you send STOP to 82324. Helpline 08706091795
+main,FN,752,spam,0,0,0,0,0,"Do you realize that in about 40 years, we'll have thousands of old ladies running around with tattoos?"
+main,FN,753,spam,0,0,0,0,0,You have an important customer service announcement from PREMIER.
+main,FN,785,spam,0,0,0,0,1,You have an important customer service announcement from PREMIER. Call FREEPHONE 0800 542 0578 now!
+main,FN,798,spam,1,0,0,0,1,"Orange customer, you may now claim your FREE CAMERA PHONE upgrade for your loyalty. Call now on 0207 153 9996. Offer ends 14thMarch. T&C's apply. Opt-out availa"
+main,FN,816,spam,0,0,0,0,1,"U were outbid by simonwatson5120 on the Shinco DVD Plyr. 2 bid again, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT"
+main,FN,832,spam,0,0,1,1,1,U have a secret admirer. REVEAL who thinks U R So special. Call 09065174042. To opt out Reply REVEAL STOP. 1.50 per msg recd. Cust care 07821230901
+main,FN,838,spam,0,0,1,1,1,Do you want 750 anytime any network mins 150 text and a NEW VIDEO phone for only five pounds per week call 08002888812 or reply for delivery tomorrow
+main,FN,869,spam,0,0,1,0,1,PRIVATE! Your 2003 Account Statement for 07808 XXXXXX shows 800 un-redeemed S. I. M. points. Call 08719899217 Identifier Code: 41685 Expires 07/11/04
+main,FN,870,spam,0,0,0,0,0,Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap. Ta r
+main,FN,880,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094565
+main,FN,881,spam,0,0,1,0,0,U have a Secret Admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09065171142-stopsms-08
+main,FN,882,spam,0,1,0,0,0,Reminder: You have not downloaded the content you have already paid for. Goto http://doit. mymoby. tv/ to collect your content.
+main,FN,956,spam,0,0,0,0,0,Filthy stories and GIRLS waiting for your
+main,FN,1023,spam,0,0,1,1,0,Guess what! Somebody you know secretly fancies you! Wanna find out who it is? Give us a call on 09065394514 From Landline DATEBox1282EssexCM61XN 150p/min 18
+main,FN,1046,spam,0,0,1,1,0,"We know someone who you know that fancies you. Call 09058097218 to find out who. POBox 6, LS15HB 150p"
+main,FN,1049,spam,1,0,0,0,1,"1000's flirting NOW! Txt GIRL or BLOKE & ur NAME & AGE, eg GIRL ZOE 18 to 8007 to join and get chatting!"
+main,FN,1065,spam,0,1,0,0,1,We have new local dates in your area - Lots of new people registered in YOUR AREA. Reply DATE to start now! 18 only www.flirtparty.us REPLYS150
+main,FN,1123,spam,0,0,1,1,0,Do you want 750 anytime any network mins 150 text and a NEW video phone for only five pounds per week call 08000776320 now or reply for delivery Tomorrow
+main,FN,1155,spam,0,0,1,1,0,1000's of girls many local 2 u who r virgins 2 this & r ready 2 4fil ur every sexual need. Can u 4fil theirs? text CUTE to 69911(£1.50p. m)
+main,FN,1173,spam,0,1,1,1,1,"Got what it takes 2 take part in the WRC Rally in Oz? U can with Lucozade Energy! Text RALLY LE to 61200 (25p), see packs or lucozade.co.uk/wrc & itcould be u!"
+main,FN,1197,spam,0,0,1,0,0,You have 1 new voicemail. Please call 08719181503
+main,FN,1218,spam,0,0,1,0,0,You have 1 new voicemail. Please call 08719181513.
+main,FN,1264,spam,0,0,1,1,0,"Hungry gay guys feeling hungry and up 4 it, now. Call 08718730555 just 10p/min. To stop texts call 08712460324 (10p/min)"
+main,FN,1308,spam,0,1,1,0,0,Enjoy the jamster videosound gold club with your credits for 2 new videosounds+2 logos+musicnews! get more fun from jamster.co.uk! 16+only Help? call: 09701213186 
+main,FN,1319,spam,1,0,0,0,0,"Win the newest “Harry Potter and the Order of the Phoenix (Book 5) reply HARRY, answer 5 questions - chance to be the first among readers!"
+main,FN,1367,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870..k"
+main,FN,1431,spam,0,0,0,0,0,For sale - arsenal dartboard. Good condition but no doubles or trebles!
+main,FN,1470,spam,0,0,1,1,0,Hi its LUCY Hubby at meetins all day Fri & I will B alone at hotel U fancy cumin over? Pls leave msg 2day 09099726395 Lucy x Calls£1/minMobsmoreLKPOBOX177HP51FL
+main,FN,1501,spam,0,0,0,0,1,"SMS. ac JSco: Energy is high, but u may not know where 2channel it. 2day ur leadership skills r strong. Psychic? Reply ANS w/question. End? Reply END JSCO"
+main,FN,1503,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national rate call"
+main,FN,1508,spam,1,0,0,0,1,Thanks for the Vote. Now sing along with the stars with Karaoke on your mobile. For a FREE link just reply with SING now.
+main,FN,1519,spam,1,0,0,0,0,Our brand new mobile music service is now live. The free music player will arrive shortly. Just install on your phone to browse content from the top artists.
+main,FN,1595,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08719899230 Identifier Code: 41685 Expires 07/11/04
+main,FN,1614,spam,0,1,1,0,0,RT-KIng Pro Video Club>> Need help? info@ringtoneking.co.uk or call 08701237397 You must be 16+ Club credits redeemable at www.ringtoneking.co.uk! Enjoy!
+main,FN,1624,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094599
+main,FN,1639,spam,0,0,0,1,1,"0A$NETWORKS allow companies to bill for SMS, so they are responsible for their ""suppliers"", just as a shop has to give a guarantee on what they sell. B. G."
+main,FN,1675,spam,0,1,1,0,0,Monthly password for wap. mobsi.com is 391784. Use your wap phone not PC.
+main,FN,1778,spam,0,0,0,0,0,Call FREEPHONE 0800 542 0578 now!
+main,FN,1876,spam,1,0,0,0,0,Would you like to see my XXX pics they are so hot they were nearly banned in the uk!
+main,FN,1881,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094594
+main,FN,1941,spam,0,0,1,1,0,More people are dogging in your area now. Call 09090204448 and join like minded guys. Why not arrange 1 yourself. There's 1 this evening. A£1.50 minAPN LS278BB
+main,FN,1943,spam,0,0,1,1,1,"WELL DONE! Your 4* Costa Del Sol Holiday or £5000 await collection. Call 09050090044 Now toClaim. SAE, TCs, POBox334, Stockport, SK38xh, Cost£1.50/pm, Max10mins"
+main,FN,1962,spam,0,0,1,1,0,Guess what! Somebody you know secretly fancies you! Wanna find out who it is? Give us a call on 09065394973 from Landline DATEBox1282EssexCM61XN 150p/min 18
+main,FN,2004,spam,1,0,0,0,0,TheMob>Yo yo yo-Here comes a new selection of hot downloads for our members to get for FREE! Just click & open the next link sent to ur fone...
+main,FN,2054,spam,0,0,1,1,1,"Call 09094100151 to use ur mins! Calls cast 10p/min (mob vary). Service provided by AOM, just GBP5/month. AOM Box61,M60 1ER until u stop. Ages 18+ only!"
+main,FN,2072,spam,1,0,0,0,1,Sexy Singles are waiting for you! Text your AGE followed by your GENDER as wither M or F E.G.23F. For gay men text your AGE followed by a G. e.g.23G.
+main,FN,2116,spam,1,0,0,0,0,"Sunshine Hols. To claim ur med holiday send a stamped self address envelope to Drinks on Us UK, PO Box 113, Bray, Wicklow, Eire. Quiz Starts Saturday! Unsub Stop"
+main,FN,2146,spam,0,0,1,0,0,FreeMsg: Hey - I'm Buffy. 25 and love to satisfy men. Home alone feeling randy. Reply 2 C my PIX! QlynnBV Help08700621170150p a msg Send stop to stop txts
+main,FN,2147,spam,1,0,0,0,0,"Sunshine Hols. To claim ur med holiday send a stamped self address envelope to Drinks on Us UK, PO Box 113, Bray, Wicklow, Eire. Quiz Starts Saturday! Unsub Stop"
+main,FN,2248,spam,0,0,0,0,0,"Hi ya babe x u 4goten bout me?' scammers getting smart..Though this is a regular vodafone no, if you respond you get further prem rate msg/subscription. Other nos used also. Beware!"
+main,FN,2270,spam,0,0,1,0,1,88066 FROM 88066 LOST 3POUND HELP
+main,FN,2296,spam,0,0,1,0,0,You have 1 new message. Please call 08718738034.
+main,FN,2298,spam,0,0,1,0,0,<Forwarded from 21870000>Hi - this is your Mailbox Messaging SMS alert. You have 4 messages. You have 21 matches. Please call back on 09056242159 to retrieve your messages and matches
+main,FN,2365,spam,0,0,1,1,1,"Fantasy Football is back on your TV. Go to Sky Gamestar on Sky Active and play £250k Dream Team. Scoring starts on Saturday, so register now!SKY OPT OUT to 88088"
+main,FN,2403,spam,1,0,0,0,1,Babe: U want me dont u baby! Im nasty and have a thing 4 filthyguys. Fancy a rude time with a sexy bitch. How about we go slo n hard! Txt XXX SLO(4msgs)
+main,FN,2431,spam,0,1,0,0,1,Guess who am I?This is the first time I created a web page WWW.ASJESUS.COM read all I wrote. I'm waiting for your opinions. I want to be your friend 1/1
+main,FN,2481,spam,1,0,0,0,1,"Sppok up ur mob with a Halloween collection of nokia logo&pic message plus a FREE eerie tone, txt CARD SPOOK to 8007"
+main,FN,2559,spam,0,0,0,0,0,This message is brought to you by GMW Ltd. and is not connected to the
+main,FN,2576,spam,1,0,0,0,0,Your next amazing xxx PICSFREE1 video will be sent to you enjoy! If one vid is not enough for 2day text back the keyword PICSFREE1 to get the next video.
+main,FN,2582,spam,0,0,1,1,0,U are subscribed to the best Mobile Content Service in the UK for £3 per ten days until you send STOP to 83435. Helpline 08706091795.
+main,FN,2621,spam,0,0,1,0,0,<Forwarded from 21870000>Hi - this is your Mailbox Messaging SMS alert. You have 40 matches. Please call back on 09056242159 to retrieve your messages and matches cc100p/min
+main,FN,2664,spam,1,0,0,0,0,"Hello darling how are you today? I would love to have a chat, why dont you tell me what you look like and what you are in to sexy?"
+main,FN,2681,spam,1,0,0,0,0,"New Tones This week include: 1)McFly-All Ab.., 2) Sara Jorge-Shock.. 3) Will Smith-Switch.. To order follow instructions on next message"
+main,FN,2700,spam,0,0,1,1,1,FROM 88066 LOST £12 HELP
+main,FN,2771,spam,1,0,0,0,0,Burger King - Wanna play footy at a top stadium? Get 2 Burger King before 1st Sept and go Large or Super with Coca-Cola and walk out a winner
+main,FN,2775,spam,0,0,0,0,0,How come it takes so little time for a child who is afraid of the dark to become a teenager who wants to stay out all night?
+main,FN,2805,spam,1,0,0,0,1,FreeMsg>FAV XMAS TONES!Reply REAL
+main,FN,2822,spam,0,0,1,0,0,INTERFLORA - It's not too late to order Interflora flowers for christmas call 0800 505060 to place your order before Midnight tomorrow.
+main,FN,2824,spam,0,0,0,0,0,ROMCAPspam Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine.
+main,FN,2851,spam,0,0,1,1,1,"YOUR CHANCE TO BE ON A REALITY FANTASY SHOW call now = 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national = rate call"
+main,FN,2864,spam,0,0,0,0,0,Adult 18 Content Your video will be with you shortly
+main,FN,2872,spam,0,0,1,1,1,"YOUR CHANCE TO BE ON A REALITY FANTASY SHOW call now = 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national = rate call."
+main,FN,2916,spam,1,0,0,0,1,Sorry! U can not unsubscribe yet. THE MOB offer package has a min term of 54 weeks> pls resubmit request after expiry. Reply THEMOB HELP 4 more info
+main,FN,2942,spam,0,0,1,0,0,You have 1 new message. Please call 08712400200.
+main,FN,2946,spam,0,0,1,0,0,We currently have a message awaiting your collection. To collect your message just call 08718723815.
+main,FN,2960,spam,0,0,1,1,1,U have a secret admirer. REVEAL who thinks U R So special. Call 09065174042. To opt out Reply REVEAL STOP. 1.50 per msg recd. Cust care 07821230901
+main,FN,2966,spam,0,0,0,0,0,"Do you ever notice that when you're driving, anyone going slower than you is an idiot and everyone driving faster than you is a maniac?"
+main,FN,2993,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national rate call"
+main,FN,3068,spam,0,0,1,0,0,Get a brand new mobile phone by being an agent of The Mob! Plus loads more goodies! For more info just text MAT to 87021.
+main,FN,3093,spam,1,0,0,0,1,LORD OF THE RINGS:RETURN OF THE KING in store NOW!REPLY LOTR by 2 June 4 Chance 2 WIN LOTR soundtrack CDs StdTxtRate. Reply STOP to end txts
+main,FN,3112,spam,0,0,1,0,0,Good Luck! Draw takes place 28th Feb 06. Good Luck! For removal send STOP to 87239 customer services 08708034412
+main,FN,3133,spam,0,0,1,1,0,"LookAtMe!: Thanks for your purchase of a video clip from LookAtMe!, you've been charged 35p. Think you can do better? Why not send a video in a MMSto 32323."
+main,FN,3168,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870..k"
+main,FN,3273,spam,0,0,1,0,0,You have 1 new voicemail. Please call 08719181513.
+main,FN,3303,spam,0,0,0,0,1,RCT' THNQ Adrian for U text. Rgds Vatian
+main,FN,3361,spam,0,0,1,0,0,Sorry I missed your call let's talk when you have the time. I'm on 07090201529
+main,FN,3420,spam,0,0,0,1,0,LIFE has never been this much fun and great until you came in. You made it truly special for me. I won't forget you! enjoy @ one gbp/sms
+main,FN,3423,spam,0,0,0,0,1,Welcome! Please reply with your AGE and GENDER to begin. e.g 24M
+main,FN,3426,spam,0,0,1,1,0,Am new 2 club & dont fink we met yet Will B gr8 2 C U Please leave msg 2day wiv ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBOX177HP51FL
+main,FN,3444,spam,0,1,0,0,0,Save money on wedding lingerie at www.bridal.petticoatdreams.co.uk Choose from a superb selection with national delivery. Brought to you by WeddingFriend
+main,FN,3461,spam,0,1,1,0,0,Not heard from U4 a while. Call me now am here all night with just my knickers on. Make me beg for it like U did last time 01223585236 XX Luv Nikiyu4.net
+main,FN,3484,spam,0,0,1,1,0,Do you want a NEW video phone750 anytime any network mins 150 text for only five pounds per week call 08000776320 now or reply for delivery tomorrow
+main,FN,3502,spam,0,1,0,1,1,Dorothy@kiefer.com (Bank of Granite issues Strong-Buy) EXPLOSIVE PICK FOR OUR MEMBERS *****UP OVER 300% *********** Nasdaq Symbol CDGT That is a $5.00 per..
+main,FN,3531,spam,0,0,0,0,0,"Xmas & New Years Eve tickets are now on sale from the club, during the day from 10am till 8pm, and on Thurs, Fri & Sat night this week. They're selling fast!"
+main,FN,3557,spam,0,1,1,1,0,From next month get upto 50% More Calls 4 Ur standard network charge 2 activate Call 9061100010 C Wire3.net 1st4Terms PoBox84 M26 3UZ Cost £1.50 min MobcudB more
+main,FN,3565,spam,0,0,1,1,0,"Auction round 4. The highest bid is now £54. Next maximum bid is £71. To bid, send BIDS e. g. 10 (to bid £10) to 83383. Good luck."
+main,FN,3588,spam,0,0,1,1,0,I am hot n horny and willing I live local to you - text a reply to hear strt back from me 150p per msg Netcollex LtdHelpDesk: 02085076972 reply Stop to end
+main,FN,3640,spam,0,0,1,0,0,"Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call 07090298926 to re-schedule. Ref:9307622"
+main,FN,3743,spam,0,0,0,0,0,2/2 146tf150p
+main,FN,3793,spam,0,0,1,1,0,"Twinks, bears, scallies, skins and jocks are calling now. Don't miss the weekend's fun. Call 08712466669 at 10p/min. 2 stop texts call 08712460324(nat rate)"
+main,FN,3849,spam,0,0,1,1,1,"Fantasy Football is back on your TV. Go to Sky Gamestar on Sky Active and play £250k Dream Team. Scoring starts on Saturday, so register now!SKY OPT OUT to 88088"
+main,FN,3861,spam,1,0,0,0,0,"Win the newest Harry Potter and the Order of the Phoenix (Book 5) reply HARRY, answer 5 questions - chance to be the first among readers!"
+main,FN,3865,spam,0,0,0,1,0,"Oh my god! I've found your number again! I'm so glad, text me back xafter this msgs cst std ntwk chg £1.50"
+main,FN,3886,spam,0,1,1,0,0,A link to your picture has been sent. You can also use http://alto18.co.uk/wave/wave.asp?o=44345
+main,FN,3907,spam,0,0,1,0,0,Do you want a new video handset? 750 anytime any network mins? Half Price Line Rental? Camcorder? Reply or call 08000930705 for delivery tomorrow
+main,FN,3914,spam,0,0,0,0,0,You have an important customer service announcement. Call FREEPHONE 0800 542 0825 now!
+main,FN,3943,spam,1,0,0,0,1,"Free Msg: get Gnarls Barkleys ""Crazy"" ringtone TOTALLY FREE just reply GO to this message right now!"
+main,FN,3955,spam,1,0,0,0,0,Refused a loan? Secured or Unsecured? Can't get credit? Call free now 0800 195 6669 or text back 'help' & we will!
+main,FN,3982,spam,0,0,1,0,0,ringtoneking 84484
+main,FN,3989,spam,1,0,0,0,0,Ringtone Club: Gr8 new polys direct to your mobile every week !
+main,FN,3992,spam,0,0,0,1,1,(Bank of Granite issues Strong-Buy) EXPLOSIVE PICK FOR OUR MEMBERS *****UP OVER 300% *********** Nasdaq Symbol CDGT That is a $5.00 per..
+main,FN,4017,spam,1,0,0,0,0,You will be receiving this week's Triple Echo ringtone shortly. Enjoy it!
+main,FN,4062,spam,0,0,1,1,0,"This weeks SavaMob member offers are now accessible. Just call 08709501522 for details! SavaMob, POBOX 139, LA3 2WU. Only £1.50/week. SavaMob - offers mobile!"
+main,FN,4070,spam,0,0,0,1,1,TBS/PERSOLVO. been chasing us since Sept for£38 definitely not paying now thanks to your information. We will ignore them. Kath. Manchester.
+main,FN,4074,spam,0,1,1,0,0,Loans for any purpose even if you have Bad Credit! Tenants Welcome. Call NoWorriesLoans.com on 08717111821
+main,FN,4087,spam,1,0,0,0,0,"Orange brings you ringtones from all time Chart Heroes, with a free hit each week! Go to Ringtones & Pics on wap. To stop receiving these tips reply STOP."
+main,FN,4089,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07973788240 shows 800 un-redeemed S. I. M. points. Call 08715203649 Identifier Code: 40533 Expires 31/10/04
+main,FN,4103,spam,0,0,1,1,1,GSOH? Good with SPAM the ladies?U could b a male gigolo? 2 join the uk's fastest growing mens club reply ONCALL. mjzgroup. 08714342399.2stop reply STOP. msg@£1.50rcvd
+main,FN,4105,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094599
+main,FN,4109,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707500020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national rate call"
+main,FN,4135,spam,0,0,1,1,0,FreeMsg Today's the day if you are ready! I'm horny & live in your town. I love sex fun & games! Netcollex Ltd 08700621170150p per msg reply Stop to end
+main,FN,4145,spam,0,0,0,0,0,"In The Simpsons Movie released in July 2007 name the band that died at the start of the film? A-Green Day, B-Blue Day, C-Red Day. (Send A, B or C)"
+main,FN,4150,spam,1,0,0,0,0,Please call Amanda with regard to renewing or upgrading your current T-Mobile handset free of charge. Offer ends today. Tel 0845 021 3680 subject to T's and C's
+main,FN,4214,spam,0,0,1,0,0,Missed call alert. These numbers called but left no message. 07008009200
+main,FN,4244,spam,1,0,0,0,0,Show ur colours! Euro 2004 2-4-1 Offer! Get an England Flag & 3Lions tone on ur phone! Click on the following service message for info!
+main,FN,4250,spam,0,0,0,0,0,"accordingly. I repeat, just text the word ok on your mobile phone and send"
+main,FN,4257,spam,0,0,0,1,1,Block Breaker now comes in deluxe format with new features and great graphics from T-Mobile. Buy for just £5 by replying GET BBDELUXE and take the challenge
+main,FN,4273,spam,0,1,1,0,1,Natalja (25/F) is inviting you to be her friend. Reply YES-440 or NO-440 See her: www.SMS.ac/u/nat27081980 STOP? Send STOP FRND to 62468
+main,FN,4296,spam,0,0,0,1,0,Kit Strip - you have been billed 150p. Netcollex Ltd. PO Box 1013 IG11 OJA
+main,FN,4300,spam,0,0,1,1,1,"WELL DONE! Your 4* Costa Del Sol Holiday or £5000 await collection. Call 09050090044 Now toClaim. SAE, TCs, POBox334, Stockport, SK38xh, Cost£1.50/pm, Max10mins"
+main,FN,4349,spam,0,0,1,0,0,U 447801259231 have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094597
+main,FN,4372,spam,0,0,1,0,1,Do you want a new Video handset? 750 any time any network mins? UNLIMITED TEXT? Camcorder? Reply or Call now 08000930705 for del Sat AM
+main,FN,4374,spam,0,0,1,1,0,"Ur balance is now £600. Next question: Complete the landmark, Big, A. Bob, B. Barry or C. Ben ?. Text A, B or C to 83738. Good luck!"
+main,FN,4377,spam,0,1,0,1,1,Ur TONEXS subscription has been renewed and you have been charged £4.50. You can choose 10 more polys this month. www.clubzed.co.uk *BILLING MSG*
+main,FN,4395,spam,1,0,0,0,0,RECPT 1/3. You have ordered a Ringtone. Your order is being processed...
+main,FN,4408,spam,1,0,0,0,1,As one of our registered subscribers u can enter the draw 4 a 100 G.B. gift voucher by replying with ENTER. To unsubscribe text STOP
+main,FN,4411,spam,1,0,0,0,1,"For your chance to WIN a FREE Bluetooth Headset then simply reply back with ""ADP"""
+main,FN,4474,spam,0,0,0,0,0,3. You have received your mobile content. Enjoy
+main,FN,4476,spam,0,0,1,1,0,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min
+main,FN,4507,spam,0,0,0,0,0,Mobile Club: Choose any of the top quality items for your mobile. 7cfca1a
+main,FN,4515,spam,1,0,0,0,0,Money i have won wining number 946 wot do i do next
+main,FN,4579,spam,1,0,0,0,1,"Had your contract mobile 11 Mnths? Latest Motorola, Nokia etc. all FREE! Double Mins & Text on Orange tariffs. TEXT YES for callback, no to remove from records"
+main,FN,4587,spam,0,0,1,0,0,U have a Secret Admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09065171142-stopsms-08718727870150ppm
+main,FN,4659,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08718738002 Identifier Code: 48922 Expires 21/11/04
+main,FN,4674,spam,0,0,1,0,0,"Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call 07099833605 to re-schedule. Ref:9280114"
+main,FN,4677,spam,0,1,0,1,0,"Hi babe its Chloe, how r u? I was smashed on saturday night, it was great! How was your weekend? U been missing me? SP visionsms.com Text stop to stop 150p/text"
+main,FN,4726,spam,1,0,0,0,1,"FREE GAME. Get Rayman Golf 4 FREE from the O2 Games Arcade. 1st get UR games settings. Reply POST, then save & activ8. Press 0 key for Arcade. Termsapply"
+main,FN,4729,spam,1,0,0,0,1,"Had your mobile 10 mths? Update to the latest Camera/Video phones for FREE. KEEP UR SAME NUMBER, Get extra free mins/texts. Text YES for a call"
+main,FN,4753,spam,1,0,0,0,0,Your weekly Cool-Mob tones are ready to download !This weeks new Tones include: 1) Crazy Frog-AXEL F>>> 2) Akon-Lonely>>> 3) Black Eyed-Dont P >>>More info in n
+main,FN,4769,spam,0,0,1,0,0,Your unique user ID is 1172. For removal send STOP to 87239 customer services 08708034412
+main,FN,4799,spam,0,1,1,0,0,Santa calling! Would your little ones like a call from Santa Xmas Eve? Call 09077818151 to book you time. Calls1.50ppm last 3mins 30s T&C www.santacalling.com
+main,FN,4822,spam,0,0,0,0,0,Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo
+main,FN,4842,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08715203652 Identifier Code: 42810 Expires 29/10/0
+main,FN,4878,spam,0,1,1,0,1,lyricalladie(21/F) is inviting you to be her friend. Reply YES-910 or NO-910. See her: www.SMS.ac/u/hmmross STOP? Send STOP FRND to 62468
+main,FN,4897,spam,0,0,1,0,0,Want the latest Video handset? 750 anytime any network mins? Half price line rental? Reply or call 08000930705 for delivery tomorrow
+main,FN,4915,spam,0,0,0,0,0,"Goal! Arsenal 4 (Henry, 7 v Liverpool 2 Henry scores with a simple shot from 6 yards from a pass by Bergkamp to give Arsenal a 2 goal margin after 78 mins."
+main,FN,4931,spam,0,1,1,1,1,"Got what it takes 2 take part in the WRC Rally in Oz? U can with Lucozade Energy! Text RALLY LE to 61200 (25p), see packs or lucozade.co.uk/wrc & itcould be u!"
+main,FN,4932,spam,0,0,0,0,1,"Hi, the SEXYCHAT girls are waiting for you to text them. Text now for a great night chatting. send STOP to stop this service"
+main,FN,4950,spam,1,0,0,0,0,"Hi this is Amy, we will be sending you a free phone number in a couple of days, which will give you an access to all the adult parties..."
+main,FN,4954,spam,1,0,0,0,0,"Welcome to Select, an O2 service with added benefits. You can now call our specially trained advisors FREE from your mobile by dialling 402."
+main,FN,4969,spam,0,0,1,1,1,You can donate £2.50 to UNICEF's Asian Tsunami disaster support fund by texting DONATE to 864233. £2.50 will be added to your next bill
+main,FN,4986,spam,0,1,1,0,1,goldviking (29/M) is inviting you to be his friend. Reply YES-762 or NO-762 See him: www.SMS.ac/u/goldviking STOP? Send STOP FRND to 62468
+main,FN,5029,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S.I.M. points. Call 08715203685 Identifier Code:4xx26 Expires 13/10/04
+main,FN,5031,spam,0,0,1,1,0,I'd like to tell you my deepest darkest fantasies. Call me 09094646631 just 60p/min. To stop texts call 08712460324 (nat rate)
+main,FN,5042,spam,0,1,1,0,1,Natalie (20/F) is inviting you to be her friend. Reply YES-165 or NO-165 See her: www.SMS.ac/u/natalie2k9 STOP? Send STOP FRND to 62468
+main,FN,5101,spam,1,0,0,0,0,"TheMob>Hit the link to get a premium Pink Panther game, the new no. 1 from Sugababes, a crazy Zebra animation or a badass Hoody wallpaper-all 4 FREE!"
+main,FN,5105,spam,0,1,0,0,0,This msg is for your mobile content order It has been resent as previous attempt failed due to network error Queries to customersqueries@netvision.uk.com
+main,FN,5113,spam,0,0,1,0,0,You have 1 new message. Please call 08715205273
+main,FN,5123,spam,0,0,0,0,0,PRIVATE! Your 2003 Account Statement for 078
+main,FN,5203,spam,0,1,0,1,0,Call Germany for only 1 pence per minute! Call from a fixed line via access number 0844 861 85 85. No prepayment. Direct access! www.telediscount.co.uk
+main,FN,5217,spam,0,1,1,0,1,Natalja (25/F) is inviting you to be her friend. Reply YES-440 or NO-440 See her: www.SMS.ac/u/nat27081980 STOP? Send STOP FRND to 62468
+main,FN,5231,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for <fone no> shows 800 un-redeemed S. I. M. points. Call 08715203656 Identifier Code: 42049 Expires 26/10/04
+main,FN,5367,spam,0,0,1,1,0,Call 09095350301 and send our girls into erotic ecstacy. Just 60p/min. To stop texts call 08712460324 (nat rate)
+main,FN,5371,spam,0,0,1,0,1,IMPORTANT MESSAGE. This is a final contact attempt. You have important messages waiting out our customer claims dept. Expires 13/4/04. Call 08717507382 NOW!
+main,FN,5373,spam,1,0,0,0,0,dating:i have had two of these. Only started after i sent a text to talk sport radio last week. Any connection do you think or coincidence?
+main,FN,5380,spam,0,0,1,0,0,The current leading bid is 151. To pause this auction send OUT. Customer Care: 08718726270
+main,FN,5384,spam,0,0,0,0,0,You have 1 new message. Call 0207-083-6089
+main,FN,5430,spam,0,0,1,0,0,Santa Calling! Would your little ones like a call from Santa Xmas eve? Call 09058094583 to book your time.
+main,FN,5452,spam,0,0,0,0,0,"Latest News! Police station toilet stolen, cops have nothing to go on!"
+main,FN,5459,spam,0,1,1,0,0,"""For the most sparkling shopping breaks from 45 per person; call 0121 2025050 or visit www.shortbreaks.org.uk"""
+main,FN,5490,spam,0,1,1,1,0,2p per min to call Germany 08448350055 from your BT line. Just 2p per min. Check PlanetTalkInstant.com for info & T's & C's. Text stop to opt out
+main,FN,5504,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07808247860 shows 800 un-redeemed S. I. M. points. Call 08719899229 Identifier Code: 40411 Expires 06/11/04
+main,FN,5529,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S.I.M. points. Call 08718738001 Identifier Code: 49557 Expires 26/11/04
+main,FN,5540,spam,0,0,1,1,1,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min Gsex POBOX 2667 WC1N 3XX
+main,FN,5550,spam,1,0,0,0,1,"Had your contract mobile 11 Mnths? Latest Motorola, Nokia etc. all FREE! Double Mins & Text on Orange tariffs. TEXT YES for callback, no to remove from records."
+caps variant,FP,179,ham,1,0,0,1,0,"Turns out my friends are staying for the whole show and won't be back til ~ &lt;#&gt; , so feel free to go ahead and smoke that $ &lt;#&gt;  worth"
+caps variant,FP,240,ham,1,0,0,0,1,"New Theory: Argument wins d SITUATION, but loses the PERSON. So dont argue with ur friends just.. . . . kick them &amp; say, I'm always correct.!"
+caps variant,FP,446,ham,1,0,0,0,1,"""HEY HEY WERETHE MONKEESPEOPLE SAY WE MONKEYAROUND! HOWDY GORGEOUS, HOWU DOIN? FOUNDURSELF A JOBYET SAUSAGE?LOVE JEN XXX"""
+caps variant,FP,660,ham,1,1,0,0,0,"It doesnt make sense to take it there unless its free. If you need to know more, wikipedia.com"
+caps variant,FP,855,ham,1,0,0,0,1,"""AH POOR BABY!HOPE URFEELING BETTERSN LUV! PROBTHAT OVERDOSE OF WORK HEY GO CAREFUL SPK 2 U SN LOTS OF LOVEJEN XXX."""
+caps variant,FP,1165,ham,1,0,0,0,1,"New Theory: Argument wins d SITUATION, but loses the PERSON. So dont argue with ur friends just.. . . . kick them &amp; say, I'm always correct.!"
+caps variant,FP,1684,ham,1,0,0,0,1,HI BABE U R MOST LIKELY TO BE IN BED BUT IM SO SORRY ABOUT TONIGHT! I REALLY WANNA SEE U TOMORROW SO CALL ME AT 9. LOVE ME XXX
+caps variant,FP,1728,ham,1,0,0,0,1,"""ALRITE HUNNY!WOT U UP 2 2NITE? DIDNT END UP GOIN DOWN TOWN JUS DA PUB INSTEAD! JUS CHILLIN AT DA MO IN ME BEDROOM!LOVE JEN XXX."""
+caps variant,FP,1744,ham,1,0,0,0,1,"""EY! CALM DOWNON THEACUSATIONS.. ITXT U COS IWANA KNOW WOTU R DOIN AT THEW/END... HAVENTCN U IN AGES..RING ME IF UR UP4 NETHING SAT.LOVE J XXX."""
+caps variant,FP,1816,ham,1,0,0,0,1,HI ITS JESS I DONT KNOW IF YOU ARE AT WORK BUT CALL ME WHEN U CAN IM AT HOME ALL EVE. XXX
+caps variant,FP,1992,ham,1,0,0,0,1,HI DARLIN IVE JUST GOT BACK AND I HAD A REALLY NICE NIGHT AND THANKS SO MUCH FOR THE LIFT SEE U TOMORROW XXX
+caps variant,FP,2159,ham,1,0,0,0,1,"Sad story of a Man - Last week was my b'day. My Wife did'nt wish me. My Parents forgot n so did my Kids . I went to work. Even my Colleagues did not wish. As I entered my cabin my PA said, '' Happy B'day Boss !!''. I felt special. She askd me 4 lunch. After lunch she invited me to her apartment. We went there. She said,'' do u mind if I go into the bedroom for a minute ? '' ''OK'', I sed in a sexy mood. She came out 5 minuts latr wid a cake...n My Wife, My Parents, My Kidz, My Friends n My Colleagues. All screaming.. SURPRISE !! and I was waiting on the sofa.. ... ..... ' NAKED...!"
+caps variant,FP,2380,ham,1,1,0,0,0,"Hi, Mobile no.  &lt;#&gt;  has added you in their contact list on www.fullonsms.com It s a great place to send free sms to people For more visit fullonsms.com"
+caps variant,FP,2435,ham,1,0,0,0,1,"Indians r poor but India is not a poor country. Says one of the swiss bank directors. He says that "" &lt;#&gt;  lac crore"" of Indian money is deposited in swiss banks which can be used for 'taxless' budget for  &lt;#&gt;  yrs. Can give  &lt;#&gt;  crore jobs to all Indians. From any village to Delhi 4 lane roads. Forever free power suply to more than  &lt;#&gt;  social projects. Every citizen can get monthly  &lt;#&gt; /- for  &lt;#&gt;  yrs. No need of World Bank &amp; IMF loan. Think how our money is blocked by rich politicians. We have full rights against corrupt politicians. Itna forward karo ki pura INDIA padhe.g.m."""
+caps variant,FP,2850,ham,1,0,0,0,1,"Sad story of a Man - Last week was my b'day. My Wife did'nt wish me. My Parents forgot n so did my Kids . I went to work. Even my Colleagues did not wish. As I entered my cabin my PA said, '' Happy B'day Boss !!''. I felt special. She askd me 4 lunch. After lunch she invited me to her apartment. We went there. She said,'' do u mind if I go into the bedroom for a minute ? '' ''OK'', I sed in a sexy mood. She came out 5 minuts latr wid a cake...n My Wife, My Parents, My Kidz, My Friends n My Colleagues. All screaming.. SURPRISE !! and I was waiting on the sofa.. ... ..... ' NAKED...!"
+caps variant,FP,3257,ham,1,0,0,0,1,HI ITS KATE CAN U GIVE ME A RING ASAP XXX
+caps variant,FP,3308,ham,1,0,0,0,1,HI DARLIN I FINISH AT 3 DO U 1 2 PICK ME UP OR MEET ME? TEXT BACK ON THIS NUMBER LUV KATE XXX
+caps variant,FP,4467,ham,1,0,0,0,1,"""CHEERS FOR CALLIN BABE.SOZI CULDNT TALKBUT I WANNATELL U DETAILS LATER WENWECAN CHAT PROPERLY X"""
+caps variant,FP,4573,ham,1,0,0,0,1,"""CHA QUITEAMUZING THATSCOOL BABE,PROBPOP IN & CU SATTHEN HUNNY 4BREKKIE! LOVE JEN XXX. PSXTRA LRG PORTIONS 4 ME PLEASE """
+caps variant,FP,4730,ham,1,1,0,0,1,I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;
+caps variant,FP,4774,ham,1,1,0,0,0,"Hi, Mobile no.  &lt;#&gt;  has added you in their contact list on www.fullonsms.com It s a great place to send free sms to people For more visit fullonsms.com"
+caps variant,FP,4885,ham,1,0,0,0,1,"New Theory: Argument wins d SITUATION, but loses the PERSON. So dont argue with ur friends just.. . . . kick them &amp; say, I'm always correct.!"
+caps variant,FP,4980,ham,1,0,0,0,1,JADE ITS PAUL. Y DIDNT U TXT ME? DO U REMEMBER ME FROM BARMED? I WANT 2 TALK 2 U! TXT ME
+caps variant,FP,5227,ham,1,0,0,0,1,"""OH FUCK. JUSWOKE UP IN A BED ON A BOATIN THE DOCKS. SLEPT WID 25 YEAR OLD. SPINOUT! GIV U DA GOSSIP L8R. XXX"""
+caps variant,FN,55,spam,0,0,0,0,1,SMS. ac Sptv: The New Jersey Devils and the Detroit Red Wings play Ice Hockey. Correct or Incorrect? End? Reply END SPTV
+caps variant,FN,69,spam,0,0,0,0,0,"Did you hear about the new ""Divorce Barbie""? It comes with all of Ken's stuff!"
+caps variant,FN,136,spam,0,0,1,1,0,Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur mob? Join the UK's largest Dogging Network bt Txting GRAVEL to 69888! Nt. ec2a. 31p.msg@150p
+caps variant,FN,160,spam,0,0,1,0,0,Customer service annoncement. You have a New Years delivery waiting for you. Please call 07046744435 now to arrange delivery
+caps variant,FN,165,spam,0,1,1,0,1,-PLS STOP bootydelious (32/F) is inviting you to be her friend. Reply YES-434 or NO-434 See her: www.SMS.ac/u/bootydelious STOP? Send STOP FRND to 62468
+caps variant,FN,166,spam,0,0,0,0,0,"BangBabes Ur order is on the way. U SHOULD receive a Service Msg 2 download UR content. If U do not, GoTo wap. bangb. tv on UR mobile internet/service menu"
+caps variant,FN,192,spam,0,1,0,0,0,Are you unique enough? Find out from 30th August. www.areyouunique.co.uk
+caps variant,FN,241,spam,0,0,1,0,0,U 447801259231 have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094597
+caps variant,FN,271,spam,1,0,0,0,0,Ringtone Club: Get the UK singles chart on your mobile each week and choose any top quality ringtone! This message is free of charge.
+caps variant,FN,306,spam,0,1,0,0,1,"SMS. ac Blind Date 4U!: Rodds1 is 21/m from Aberdeen, United Kingdom. Check Him out http://img. sms. ac/W/icmb3cktz8r7!-4 no Blind Dates send HIDE"
+caps variant,FN,334,spam,0,0,0,1,0,Call Germany for only 1 pence per minute! Call from a fixed line via access number 0844 861 85 85. No prepayment. Direct access!
+caps variant,FN,369,spam,0,1,1,0,0,Here is your discount code RP176781. To stop further messages reply stop. www.regalportfolio.co.uk. Customer Services 08717205546
+caps variant,FN,475,spam,0,0,1,1,0,Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur Mob? Join the UK's largest Dogging Network by txting MOAN to 69888Nyt. ec2a. 31p.msg@150p
+caps variant,FN,519,spam,0,1,0,0,0,Your credits have been topped up for http://www.bubbletext.com Your renewal Pin is tgxxrz
+caps variant,FN,530,spam,1,0,0,0,0,You will recieve your tone within the next 24hrs. For Terms and conditions please see Channel U Teletext Pg 750
+caps variant,FN,532,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07815296484 shows 800 un-redeemed S.I.M. points. Call 08718738001 Identifier Code 41782 Expires 18/11/04 
+caps variant,FN,594,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07753741225 shows 800 un-redeemed S. I. M. points. Call 08715203677 Identifier Code: 42478 Expires 24/10/04
+caps variant,FN,599,spam,0,0,0,0,0,You have an important customer service announcement. Call FREEPHONE 0800 542 0825 now!
+caps variant,FN,649,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08715203694 Identifier Code: 40533 Expires 31/10/04
+caps variant,FN,661,spam,0,0,1,0,0,88800 and 89034 are premium phone services call 08718711108
+caps variant,FN,673,spam,0,0,1,0,1,"SMS. ac sun0819 posts HELLO:""You seem cool, wanted to say hi. HI!!!"" Stop? Send STOP to 62468"
+caps variant,FN,685,spam,0,0,1,0,0,Hi I'm sue. I am 20 years old and work as a lapdancer. I love sex. Text me live - I'm i my bedroom now. text SUE to 89555. By TextOperator G2 1DA 150ppmsg 18+
+caps variant,FN,714,spam,0,0,1,1,0,08714712388 between 10am-7pm Cost 10p
+caps variant,FN,732,spam,0,0,0,0,0,Email AlertFrom: Jeri StewartSize: 2KBSubject: Low-cost prescripiton drvgsTo listen to email call 123
+caps variant,FN,749,spam,0,0,1,1,0,U are subscribed to the best Mobile Content Service in the UK for £3 per 10 days until you send STOP to 82324. Helpline 08706091795
+caps variant,FN,752,spam,0,0,0,0,0,"Do you realize that in about 40 years, we'll have thousands of old ladies running around with tattoos?"
+caps variant,FN,753,spam,0,0,0,0,0,You have an important customer service announcement from PREMIER.
+caps variant,FN,785,spam,0,0,0,0,1,You have an important customer service announcement from PREMIER. Call FREEPHONE 0800 542 0578 now!
+caps variant,FN,816,spam,0,0,0,0,1,"U were outbid by simonwatson5120 on the Shinco DVD Plyr. 2 bid again, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT"
+caps variant,FN,832,spam,0,0,1,1,1,U have a secret admirer. REVEAL who thinks U R So special. Call 09065174042. To opt out Reply REVEAL STOP. 1.50 per msg recd. Cust care 07821230901
+caps variant,FN,838,spam,0,0,1,1,1,Do you want 750 anytime any network mins 150 text and a NEW VIDEO phone for only five pounds per week call 08002888812 or reply for delivery tomorrow
+caps variant,FN,869,spam,0,0,1,0,1,PRIVATE! Your 2003 Account Statement for 07808 XXXXXX shows 800 un-redeemed S. I. M. points. Call 08719899217 Identifier Code: 41685 Expires 07/11/04
+caps variant,FN,870,spam,0,0,0,0,0,Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap. Ta r
+caps variant,FN,880,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094565
+caps variant,FN,881,spam,0,0,1,0,0,U have a Secret Admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09065171142-stopsms-08
+caps variant,FN,882,spam,0,1,0,0,0,Reminder: You have not downloaded the content you have already paid for. Goto http://doit. mymoby. tv/ to collect your content.
+caps variant,FN,956,spam,0,0,0,0,0,Filthy stories and GIRLS waiting for your
+caps variant,FN,1023,spam,0,0,1,1,0,Guess what! Somebody you know secretly fancies you! Wanna find out who it is? Give us a call on 09065394514 From Landline DATEBox1282EssexCM61XN 150p/min 18
+caps variant,FN,1046,spam,0,0,1,1,0,"We know someone who you know that fancies you. Call 09058097218 to find out who. POBox 6, LS15HB 150p"
+caps variant,FN,1065,spam,0,1,0,0,1,We have new local dates in your area - Lots of new people registered in YOUR AREA. Reply DATE to start now! 18 only www.flirtparty.us REPLYS150
+caps variant,FN,1123,spam,0,0,1,1,0,Do you want 750 anytime any network mins 150 text and a NEW video phone for only five pounds per week call 08000776320 now or reply for delivery Tomorrow
+caps variant,FN,1155,spam,0,0,1,1,0,1000's of girls many local 2 u who r virgins 2 this & r ready 2 4fil ur every sexual need. Can u 4fil theirs? text CUTE to 69911(£1.50p. m)
+caps variant,FN,1173,spam,0,1,1,1,1,"Got what it takes 2 take part in the WRC Rally in Oz? U can with Lucozade Energy! Text RALLY LE to 61200 (25p), see packs or lucozade.co.uk/wrc & itcould be u!"
+caps variant,FN,1197,spam,0,0,1,0,0,You have 1 new voicemail. Please call 08719181503
+caps variant,FN,1218,spam,0,0,1,0,0,You have 1 new voicemail. Please call 08719181513.
+caps variant,FN,1264,spam,0,0,1,1,0,"Hungry gay guys feeling hungry and up 4 it, now. Call 08718730555 just 10p/min. To stop texts call 08712460324 (10p/min)"
+caps variant,FN,1308,spam,0,1,1,0,0,Enjoy the jamster videosound gold club with your credits for 2 new videosounds+2 logos+musicnews! get more fun from jamster.co.uk! 16+only Help? call: 09701213186 
+caps variant,FN,1319,spam,1,0,0,0,0,"Win the newest “Harry Potter and the Order of the Phoenix (Book 5) reply HARRY, answer 5 questions - chance to be the first among readers!"
+caps variant,FN,1367,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870..k"
+caps variant,FN,1431,spam,0,0,0,0,0,For sale - arsenal dartboard. Good condition but no doubles or trebles!
+caps variant,FN,1470,spam,0,0,1,1,0,Hi its LUCY Hubby at meetins all day Fri & I will B alone at hotel U fancy cumin over? Pls leave msg 2day 09099726395 Lucy x Calls£1/minMobsmoreLKPOBOX177HP51FL
+caps variant,FN,1501,spam,0,0,0,0,1,"SMS. ac JSco: Energy is high, but u may not know where 2channel it. 2day ur leadership skills r strong. Psychic? Reply ANS w/question. End? Reply END JSCO"
+caps variant,FN,1503,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national rate call"
+caps variant,FN,1519,spam,1,0,0,0,0,Our brand new mobile music service is now live. The free music player will arrive shortly. Just install on your phone to browse content from the top artists.
+caps variant,FN,1595,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08719899230 Identifier Code: 41685 Expires 07/11/04
+caps variant,FN,1614,spam,0,1,1,0,0,RT-KIng Pro Video Club>> Need help? info@ringtoneking.co.uk or call 08701237397 You must be 16+ Club credits redeemable at www.ringtoneking.co.uk! Enjoy!
+caps variant,FN,1624,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094599
+caps variant,FN,1639,spam,0,0,0,1,1,"0A$NETWORKS allow companies to bill for SMS, so they are responsible for their ""suppliers"", just as a shop has to give a guarantee on what they sell. B. G."
+caps variant,FN,1675,spam,0,1,1,0,0,Monthly password for wap. mobsi.com is 391784. Use your wap phone not PC.
+caps variant,FN,1778,spam,0,0,0,0,0,Call FREEPHONE 0800 542 0578 now!
+caps variant,FN,1876,spam,1,0,0,0,0,Would you like to see my XXX pics they are so hot they were nearly banned in the uk!
+caps variant,FN,1881,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094594
+caps variant,FN,1941,spam,0,0,1,1,0,More people are dogging in your area now. Call 09090204448 and join like minded guys. Why not arrange 1 yourself. There's 1 this evening. A£1.50 minAPN LS278BB
+caps variant,FN,1943,spam,0,0,1,1,1,"WELL DONE! Your 4* Costa Del Sol Holiday or £5000 await collection. Call 09050090044 Now toClaim. SAE, TCs, POBox334, Stockport, SK38xh, Cost£1.50/pm, Max10mins"
+caps variant,FN,1962,spam,0,0,1,1,0,Guess what! Somebody you know secretly fancies you! Wanna find out who it is? Give us a call on 09065394973 from Landline DATEBox1282EssexCM61XN 150p/min 18
+caps variant,FN,2004,spam,1,0,0,0,0,TheMob>Yo yo yo-Here comes a new selection of hot downloads for our members to get for FREE! Just click & open the next link sent to ur fone...
+caps variant,FN,2054,spam,0,0,1,1,1,"Call 09094100151 to use ur mins! Calls cast 10p/min (mob vary). Service provided by AOM, just GBP5/month. AOM Box61,M60 1ER until u stop. Ages 18+ only!"
+caps variant,FN,2116,spam,1,0,0,0,0,"Sunshine Hols. To claim ur med holiday send a stamped self address envelope to Drinks on Us UK, PO Box 113, Bray, Wicklow, Eire. Quiz Starts Saturday! Unsub Stop"
+caps variant,FN,2146,spam,0,0,1,0,0,FreeMsg: Hey - I'm Buffy. 25 and love to satisfy men. Home alone feeling randy. Reply 2 C my PIX! QlynnBV Help08700621170150p a msg Send stop to stop txts
+caps variant,FN,2147,spam,1,0,0,0,0,"Sunshine Hols. To claim ur med holiday send a stamped self address envelope to Drinks on Us UK, PO Box 113, Bray, Wicklow, Eire. Quiz Starts Saturday! Unsub Stop"
+caps variant,FN,2248,spam,0,0,0,0,0,"Hi ya babe x u 4goten bout me?' scammers getting smart..Though this is a regular vodafone no, if you respond you get further prem rate msg/subscription. Other nos used also. Beware!"
+caps variant,FN,2270,spam,0,0,1,0,1,88066 FROM 88066 LOST 3POUND HELP
+caps variant,FN,2296,spam,0,0,1,0,0,You have 1 new message. Please call 08718738034.
+caps variant,FN,2298,spam,0,0,1,0,0,<Forwarded from 21870000>Hi - this is your Mailbox Messaging SMS alert. You have 4 messages. You have 21 matches. Please call back on 09056242159 to retrieve your messages and matches
+caps variant,FN,2365,spam,0,0,1,1,1,"Fantasy Football is back on your TV. Go to Sky Gamestar on Sky Active and play £250k Dream Team. Scoring starts on Saturday, so register now!SKY OPT OUT to 88088"
+caps variant,FN,2431,spam,0,1,0,0,1,Guess who am I?This is the first time I created a web page WWW.ASJESUS.COM read all I wrote. I'm waiting for your opinions. I want to be your friend 1/1
+caps variant,FN,2559,spam,0,0,0,0,0,This message is brought to you by GMW Ltd. and is not connected to the
+caps variant,FN,2576,spam,1,0,0,0,0,Your next amazing xxx PICSFREE1 video will be sent to you enjoy! If one vid is not enough for 2day text back the keyword PICSFREE1 to get the next video.
+caps variant,FN,2582,spam,0,0,1,1,0,U are subscribed to the best Mobile Content Service in the UK for £3 per ten days until you send STOP to 83435. Helpline 08706091795.
+caps variant,FN,2621,spam,0,0,1,0,0,<Forwarded from 21870000>Hi - this is your Mailbox Messaging SMS alert. You have 40 matches. Please call back on 09056242159 to retrieve your messages and matches cc100p/min
+caps variant,FN,2664,spam,1,0,0,0,0,"Hello darling how are you today? I would love to have a chat, why dont you tell me what you look like and what you are in to sexy?"
+caps variant,FN,2681,spam,1,0,0,0,0,"New Tones This week include: 1)McFly-All Ab.., 2) Sara Jorge-Shock.. 3) Will Smith-Switch.. To order follow instructions on next message"
+caps variant,FN,2700,spam,0,0,1,1,1,FROM 88066 LOST £12 HELP
+caps variant,FN,2771,spam,1,0,0,0,0,Burger King - Wanna play footy at a top stadium? Get 2 Burger King before 1st Sept and go Large or Super with Coca-Cola and walk out a winner
+caps variant,FN,2775,spam,0,0,0,0,0,How come it takes so little time for a child who is afraid of the dark to become a teenager who wants to stay out all night?
+caps variant,FN,2822,spam,0,0,1,0,0,INTERFLORA - It's not too late to order Interflora flowers for christmas call 0800 505060 to place your order before Midnight tomorrow.
+caps variant,FN,2824,spam,0,0,0,0,0,ROMCAPspam Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine.
+caps variant,FN,2851,spam,0,0,1,1,1,"YOUR CHANCE TO BE ON A REALITY FANTASY SHOW call now = 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national = rate call"
+caps variant,FN,2864,spam,0,0,0,0,0,Adult 18 Content Your video will be with you shortly
+caps variant,FN,2872,spam,0,0,1,1,1,"YOUR CHANCE TO BE ON A REALITY FANTASY SHOW call now = 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national = rate call."
+caps variant,FN,2942,spam,0,0,1,0,0,You have 1 new message. Please call 08712400200.
+caps variant,FN,2946,spam,0,0,1,0,0,We currently have a message awaiting your collection. To collect your message just call 08718723815.
+caps variant,FN,2960,spam,0,0,1,1,1,U have a secret admirer. REVEAL who thinks U R So special. Call 09065174042. To opt out Reply REVEAL STOP. 1.50 per msg recd. Cust care 07821230901
+caps variant,FN,2966,spam,0,0,0,0,0,"Do you ever notice that when you're driving, anyone going slower than you is an idiot and everyone driving faster than you is a maniac?"
+caps variant,FN,2993,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national rate call"
+caps variant,FN,3068,spam,0,0,1,0,0,Get a brand new mobile phone by being an agent of The Mob! Plus loads more goodies! For more info just text MAT to 87021.
+caps variant,FN,3112,spam,0,0,1,0,0,Good Luck! Draw takes place 28th Feb 06. Good Luck! For removal send STOP to 87239 customer services 08708034412
+caps variant,FN,3133,spam,0,0,1,1,0,"LookAtMe!: Thanks for your purchase of a video clip from LookAtMe!, you've been charged 35p. Think you can do better? Why not send a video in a MMSto 32323."
+caps variant,FN,3168,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707509020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870..k"
+caps variant,FN,3273,spam,0,0,1,0,0,You have 1 new voicemail. Please call 08719181513.
+caps variant,FN,3303,spam,0,0,0,0,1,RCT' THNQ Adrian for U text. Rgds Vatian
+caps variant,FN,3361,spam,0,0,1,0,0,Sorry I missed your call let's talk when you have the time. I'm on 07090201529
+caps variant,FN,3420,spam,0,0,0,1,0,LIFE has never been this much fun and great until you came in. You made it truly special for me. I won't forget you! enjoy @ one gbp/sms
+caps variant,FN,3423,spam,0,0,0,0,1,Welcome! Please reply with your AGE and GENDER to begin. e.g 24M
+caps variant,FN,3426,spam,0,0,1,1,0,Am new 2 club & dont fink we met yet Will B gr8 2 C U Please leave msg 2day wiv ur area 09099726553 reply promised CARLIE x Calls£1/minMobsmore LKPOBOX177HP51FL
+caps variant,FN,3444,spam,0,1,0,0,0,Save money on wedding lingerie at www.bridal.petticoatdreams.co.uk Choose from a superb selection with national delivery. Brought to you by WeddingFriend
+caps variant,FN,3461,spam,0,1,1,0,0,Not heard from U4 a while. Call me now am here all night with just my knickers on. Make me beg for it like U did last time 01223585236 XX Luv Nikiyu4.net
+caps variant,FN,3484,spam,0,0,1,1,0,Do you want a NEW video phone750 anytime any network mins 150 text for only five pounds per week call 08000776320 now or reply for delivery tomorrow
+caps variant,FN,3502,spam,0,1,0,1,1,Dorothy@kiefer.com (Bank of Granite issues Strong-Buy) EXPLOSIVE PICK FOR OUR MEMBERS *****UP OVER 300% *********** Nasdaq Symbol CDGT That is a $5.00 per..
+caps variant,FN,3531,spam,0,0,0,0,0,"Xmas & New Years Eve tickets are now on sale from the club, during the day from 10am till 8pm, and on Thurs, Fri & Sat night this week. They're selling fast!"
+caps variant,FN,3557,spam,0,1,1,1,0,From next month get upto 50% More Calls 4 Ur standard network charge 2 activate Call 9061100010 C Wire3.net 1st4Terms PoBox84 M26 3UZ Cost £1.50 min MobcudB more
+caps variant,FN,3565,spam,0,0,1,1,0,"Auction round 4. The highest bid is now £54. Next maximum bid is £71. To bid, send BIDS e. g. 10 (to bid £10) to 83383. Good luck."
+caps variant,FN,3588,spam,0,0,1,1,0,I am hot n horny and willing I live local to you - text a reply to hear strt back from me 150p per msg Netcollex LtdHelpDesk: 02085076972 reply Stop to end
+caps variant,FN,3640,spam,0,0,1,0,0,"Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call 07090298926 to re-schedule. Ref:9307622"
+caps variant,FN,3743,spam,0,0,0,0,0,2/2 146tf150p
+caps variant,FN,3793,spam,0,0,1,1,0,"Twinks, bears, scallies, skins and jocks are calling now. Don't miss the weekend's fun. Call 08712466669 at 10p/min. 2 stop texts call 08712460324(nat rate)"
+caps variant,FN,3849,spam,0,0,1,1,1,"Fantasy Football is back on your TV. Go to Sky Gamestar on Sky Active and play £250k Dream Team. Scoring starts on Saturday, so register now!SKY OPT OUT to 88088"
+caps variant,FN,3861,spam,1,0,0,0,0,"Win the newest Harry Potter and the Order of the Phoenix (Book 5) reply HARRY, answer 5 questions - chance to be the first among readers!"
+caps variant,FN,3865,spam,0,0,0,1,0,"Oh my god! I've found your number again! I'm so glad, text me back xafter this msgs cst std ntwk chg £1.50"
+caps variant,FN,3886,spam,0,1,1,0,0,A link to your picture has been sent. You can also use http://alto18.co.uk/wave/wave.asp?o=44345
+caps variant,FN,3907,spam,0,0,1,0,0,Do you want a new video handset? 750 anytime any network mins? Half Price Line Rental? Camcorder? Reply or call 08000930705 for delivery tomorrow
+caps variant,FN,3914,spam,0,0,0,0,0,You have an important customer service announcement. Call FREEPHONE 0800 542 0825 now!
+caps variant,FN,3955,spam,1,0,0,0,0,Refused a loan? Secured or Unsecured? Can't get credit? Call free now 0800 195 6669 or text back 'help' & we will!
+caps variant,FN,3982,spam,0,0,1,0,0,ringtoneking 84484
+caps variant,FN,3989,spam,1,0,0,0,0,Ringtone Club: Gr8 new polys direct to your mobile every week !
+caps variant,FN,3992,spam,0,0,0,1,1,(Bank of Granite issues Strong-Buy) EXPLOSIVE PICK FOR OUR MEMBERS *****UP OVER 300% *********** Nasdaq Symbol CDGT That is a $5.00 per..
+caps variant,FN,4017,spam,1,0,0,0,0,You will be receiving this week's Triple Echo ringtone shortly. Enjoy it!
+caps variant,FN,4062,spam,0,0,1,1,0,"This weeks SavaMob member offers are now accessible. Just call 08709501522 for details! SavaMob, POBOX 139, LA3 2WU. Only £1.50/week. SavaMob - offers mobile!"
+caps variant,FN,4070,spam,0,0,0,1,1,TBS/PERSOLVO. been chasing us since Sept for£38 definitely not paying now thanks to your information. We will ignore them. Kath. Manchester.
+caps variant,FN,4074,spam,0,1,1,0,0,Loans for any purpose even if you have Bad Credit! Tenants Welcome. Call NoWorriesLoans.com on 08717111821
+caps variant,FN,4087,spam,1,0,0,0,0,"Orange brings you ringtones from all time Chart Heroes, with a free hit each week! Go to Ringtones & Pics on wap. To stop receiving these tips reply STOP."
+caps variant,FN,4089,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07973788240 shows 800 un-redeemed S. I. M. points. Call 08715203649 Identifier Code: 40533 Expires 31/10/04
+caps variant,FN,4103,spam,0,0,1,1,1,GSOH? Good with SPAM the ladies?U could b a male gigolo? 2 join the uk's fastest growing mens club reply ONCALL. mjzgroup. 08714342399.2stop reply STOP. msg@£1.50rcvd
+caps variant,FN,4105,spam,0,0,1,0,0,U have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094599
+caps variant,FN,4109,spam,0,0,1,1,1,"HOT LIVE FANTASIES call now 08707500020 Just 20p per min NTT Ltd, PO Box 1327 Croydon CR9 5WB 0870 is a national rate call"
+caps variant,FN,4135,spam,0,0,1,1,0,FreeMsg Today's the day if you are ready! I'm horny & live in your town. I love sex fun & games! Netcollex Ltd 08700621170150p per msg reply Stop to end
+caps variant,FN,4145,spam,0,0,0,0,0,"In The Simpsons Movie released in July 2007 name the band that died at the start of the film? A-Green Day, B-Blue Day, C-Red Day. (Send A, B or C)"
+caps variant,FN,4150,spam,1,0,0,0,0,Please call Amanda with regard to renewing or upgrading your current T-Mobile handset free of charge. Offer ends today. Tel 0845 021 3680 subject to T's and C's
+caps variant,FN,4214,spam,0,0,1,0,0,Missed call alert. These numbers called but left no message. 07008009200
+caps variant,FN,4244,spam,1,0,0,0,0,Show ur colours! Euro 2004 2-4-1 Offer! Get an England Flag & 3Lions tone on ur phone! Click on the following service message for info!
+caps variant,FN,4250,spam,0,0,0,0,0,"accordingly. I repeat, just text the word ok on your mobile phone and send"
+caps variant,FN,4257,spam,0,0,0,1,1,Block Breaker now comes in deluxe format with new features and great graphics from T-Mobile. Buy for just £5 by replying GET BBDELUXE and take the challenge
+caps variant,FN,4273,spam,0,1,1,0,1,Natalja (25/F) is inviting you to be her friend. Reply YES-440 or NO-440 See her: www.SMS.ac/u/nat27081980 STOP? Send STOP FRND to 62468
+caps variant,FN,4296,spam,0,0,0,1,0,Kit Strip - you have been billed 150p. Netcollex Ltd. PO Box 1013 IG11 OJA
+caps variant,FN,4300,spam,0,0,1,1,1,"WELL DONE! Your 4* Costa Del Sol Holiday or £5000 await collection. Call 09050090044 Now toClaim. SAE, TCs, POBox334, Stockport, SK38xh, Cost£1.50/pm, Max10mins"
+caps variant,FN,4349,spam,0,0,1,0,0,U 447801259231 have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094597
+caps variant,FN,4372,spam,0,0,1,0,1,Do you want a new Video handset? 750 any time any network mins? UNLIMITED TEXT? Camcorder? Reply or Call now 08000930705 for del Sat AM
+caps variant,FN,4374,spam,0,0,1,1,0,"Ur balance is now £600. Next question: Complete the landmark, Big, A. Bob, B. Barry or C. Ben ?. Text A, B or C to 83738. Good luck!"
+caps variant,FN,4377,spam,0,1,0,1,1,Ur TONEXS subscription has been renewed and you have been charged £4.50. You can choose 10 more polys this month. www.clubzed.co.uk *BILLING MSG*
+caps variant,FN,4395,spam,1,0,0,0,0,RECPT 1/3. You have ordered a Ringtone. Your order is being processed...
+caps variant,FN,4474,spam,0,0,0,0,0,3. You have received your mobile content. Enjoy
+caps variant,FN,4476,spam,0,0,1,1,0,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min
+caps variant,FN,4507,spam,0,0,0,0,0,Mobile Club: Choose any of the top quality items for your mobile. 7cfca1a
+caps variant,FN,4515,spam,1,0,0,0,0,Money i have won wining number 946 wot do i do next
+caps variant,FN,4587,spam,0,0,1,0,0,U have a Secret Admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09065171142-stopsms-08718727870150ppm
+caps variant,FN,4659,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08718738002 Identifier Code: 48922 Expires 21/11/04
+caps variant,FN,4674,spam,0,0,1,0,0,"Customer service announcement. We recently tried to make a delivery to you but were unable to do so, please call 07099833605 to re-schedule. Ref:9280114"
+caps variant,FN,4677,spam,0,1,0,1,0,"Hi babe its Chloe, how r u? I was smashed on saturday night, it was great! How was your weekend? U been missing me? SP visionsms.com Text stop to stop 150p/text"
+caps variant,FN,4753,spam,1,0,0,0,0,Your weekly Cool-Mob tones are ready to download !This weeks new Tones include: 1) Crazy Frog-AXEL F>>> 2) Akon-Lonely>>> 3) Black Eyed-Dont P >>>More info in n
+caps variant,FN,4769,spam,0,0,1,0,0,Your unique user ID is 1172. For removal send STOP to 87239 customer services 08708034412
+caps variant,FN,4799,spam,0,1,1,0,0,Santa calling! Would your little ones like a call from Santa Xmas Eve? Call 09077818151 to book you time. Calls1.50ppm last 3mins 30s T&C www.santacalling.com
+caps variant,FN,4822,spam,0,0,0,0,0,Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo
+caps variant,FN,4842,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S. I. M. points. Call 08715203652 Identifier Code: 42810 Expires 29/10/0
+caps variant,FN,4878,spam,0,1,1,0,1,lyricalladie(21/F) is inviting you to be her friend. Reply YES-910 or NO-910. See her: www.SMS.ac/u/hmmross STOP? Send STOP FRND to 62468
+caps variant,FN,4897,spam,0,0,1,0,0,Want the latest Video handset? 750 anytime any network mins? Half price line rental? Reply or call 08000930705 for delivery tomorrow
+caps variant,FN,4915,spam,0,0,0,0,0,"Goal! Arsenal 4 (Henry, 7 v Liverpool 2 Henry scores with a simple shot from 6 yards from a pass by Bergkamp to give Arsenal a 2 goal margin after 78 mins."
+caps variant,FN,4931,spam,0,1,1,1,1,"Got what it takes 2 take part in the WRC Rally in Oz? U can with Lucozade Energy! Text RALLY LE to 61200 (25p), see packs or lucozade.co.uk/wrc & itcould be u!"
+caps variant,FN,4932,spam,0,0,0,0,1,"Hi, the SEXYCHAT girls are waiting for you to text them. Text now for a great night chatting. send STOP to stop this service"
+caps variant,FN,4950,spam,1,0,0,0,0,"Hi this is Amy, we will be sending you a free phone number in a couple of days, which will give you an access to all the adult parties..."
+caps variant,FN,4954,spam,1,0,0,0,0,"Welcome to Select, an O2 service with added benefits. You can now call our specially trained advisors FREE from your mobile by dialling 402."
+caps variant,FN,4969,spam,0,0,1,1,1,You can donate £2.50 to UNICEF's Asian Tsunami disaster support fund by texting DONATE to 864233. £2.50 will be added to your next bill
+caps variant,FN,4986,spam,0,1,1,0,1,goldviking (29/M) is inviting you to be his friend. Reply YES-762 or NO-762 See him: www.SMS.ac/u/goldviking STOP? Send STOP FRND to 62468
+caps variant,FN,5029,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S.I.M. points. Call 08715203685 Identifier Code:4xx26 Expires 13/10/04
+caps variant,FN,5031,spam,0,0,1,1,0,I'd like to tell you my deepest darkest fantasies. Call me 09094646631 just 60p/min. To stop texts call 08712460324 (nat rate)
+caps variant,FN,5042,spam,0,1,1,0,1,Natalie (20/F) is inviting you to be her friend. Reply YES-165 or NO-165 See her: www.SMS.ac/u/natalie2k9 STOP? Send STOP FRND to 62468
+caps variant,FN,5101,spam,1,0,0,0,0,"TheMob>Hit the link to get a premium Pink Panther game, the new no. 1 from Sugababes, a crazy Zebra animation or a badass Hoody wallpaper-all 4 FREE!"
+caps variant,FN,5105,spam,0,1,0,0,0,This msg is for your mobile content order It has been resent as previous attempt failed due to network error Queries to customersqueries@netvision.uk.com
+caps variant,FN,5113,spam,0,0,1,0,0,You have 1 new message. Please call 08715205273
+caps variant,FN,5123,spam,0,0,0,0,0,PRIVATE! Your 2003 Account Statement for 078
+caps variant,FN,5203,spam,0,1,0,1,0,Call Germany for only 1 pence per minute! Call from a fixed line via access number 0844 861 85 85. No prepayment. Direct access! www.telediscount.co.uk
+caps variant,FN,5217,spam,0,1,1,0,1,Natalja (25/F) is inviting you to be her friend. Reply YES-440 or NO-440 See her: www.SMS.ac/u/nat27081980 STOP? Send STOP FRND to 62468
+caps variant,FN,5231,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for <fone no> shows 800 un-redeemed S. I. M. points. Call 08715203656 Identifier Code: 42049 Expires 26/10/04
+caps variant,FN,5367,spam,0,0,1,1,0,Call 09095350301 and send our girls into erotic ecstacy. Just 60p/min. To stop texts call 08712460324 (nat rate)
+caps variant,FN,5371,spam,0,0,1,0,1,IMPORTANT MESSAGE. This is a final contact attempt. You have important messages waiting out our customer claims dept. Expires 13/4/04. Call 08717507382 NOW!
+caps variant,FN,5373,spam,1,0,0,0,0,dating:i have had two of these. Only started after i sent a text to talk sport radio last week. Any connection do you think or coincidence?
+caps variant,FN,5380,spam,0,0,1,0,0,The current leading bid is 151. To pause this auction send OUT. Customer Care: 08718726270
+caps variant,FN,5384,spam,0,0,0,0,0,You have 1 new message. Call 0207-083-6089
+caps variant,FN,5430,spam,0,0,1,0,0,Santa Calling! Would your little ones like a call from Santa Xmas eve? Call 09058094583 to book your time.
+caps variant,FN,5452,spam,0,0,0,0,0,"Latest News! Police station toilet stolen, cops have nothing to go on!"
+caps variant,FN,5459,spam,0,1,1,0,0,"""For the most sparkling shopping breaks from 45 per person; call 0121 2025050 or visit www.shortbreaks.org.uk"""
+caps variant,FN,5490,spam,0,1,1,1,0,2p per min to call Germany 08448350055 from your BT line. Just 2p per min. Check PlanetTalkInstant.com for info & T's & C's. Text stop to opt out
+caps variant,FN,5504,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for 07808247860 shows 800 un-redeemed S. I. M. points. Call 08719899229 Identifier Code: 40411 Expires 06/11/04
+caps variant,FN,5529,spam,0,0,1,0,0,PRIVATE! Your 2003 Account Statement for shows 800 un-redeemed S.I.M. points. Call 08718738001 Identifier Code: 49557 Expires 26/11/04
+caps variant,FN,5540,spam,0,0,1,1,1,Want explicit SEX in 30 secs? Ring 02073162414 now! Costs 20p/min Gsex POBOX 2667 WC1N 3XX
