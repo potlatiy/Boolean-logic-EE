@@ -31,17 +31,17 @@ RULES = {"main": MAIN_RULE, "caps": CAPS_RULE}
 # Real messages from the UCI SMS Spam Collection (line numbers in the corpus),
 # one for each kind of outcome. tests/test_app.py checks they match the corpus.
 EXAMPLES = [
-    {"title": "Prize spam", "line": 9, "label": "spam",
+    {"title": "Obvious spam", "line": 9, "label": "spam",
      "text": "WINNER!! As a valued network customer you have been selected to receivea £900 prize reward! "
              "To claim call 09061701461. Claim code KL341. Valid 12 hours only."},
-    {"title": "Everyday message", "line": 37, "label": "ham",
+    {"title": "Normal message", "line": 37, "label": "ham",
      "text": "Oops, I'll let you know when my roommate's done"},
     {"title": "False alarm", "line": 660, "label": "ham",
      "text": "It doesnt make sense to take it there unless its free. If you need to know more, wikipedia.com"},
-    {"title": "Missed: no keyword", "line": 160, "label": "spam",
+    {"title": "Missed spam: no spam words", "line": 160, "label": "spam",
      "text": "Customer service annoncement. You have a New Years delivery waiting for you. "
              "Please call 07046744435 now to arrange delivery"},
-    {"title": "Missed: no payload", "line": 228, "label": "spam",
+    {"title": "Missed spam: no link or number", "line": 228, "label": "spam",
      "text": "Will u meet ur dream partner soon? Is ur career off 2 a flyng start? 2 find out free, "
              "txt HORO followed by ur star sign, e. g. HORO ARIES"},
 ]
