@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boolean Spam Bot</title>
+<style>
+:root {
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e5e7eb;
+  --soft: #f8fafc;
+  --signal: #f59e0b;
+  --signal-strong: #d97706;
+  --signal-soft: #fef3c7;
+  --wire-off: #d5dbe3;
+  --spam: #dc2626;
+  --spam-soft: #fee2e2;
+  --ham: #16a34a;
+  --ham-soft: #dcfce7;
+  --K: #4f46e5;
+  --L: #0284c7;
+  --N: #9333ea;
+  --C: #db2777;
+  --U: #475569;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px rgba(15, 23, 42, .05);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* ── Header ─────────────────────────────────────────────── */
+.top { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px;
+  padding: 12px 24px; background: rgba(255, 255, 255, .93); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.logo { width: 40px; height: 40px; border-radius: 11px; background: var(--ink); color: #fff; display: grid; place-items: center;
+  font: 700 19px/1 var(--mono); letter-spacing: -.05em; }
+.brand h1 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+.brand p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.seg { display: flex; align-items: center; background: #eceef2; border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 7px 13px; border-radius: 8px; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { background: #fff; color: var(--ink); font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .14); }
+.seg .mono { font-family: var(--mono); font-size: 13px; }
+.seg-label { font-size: 12px; color: var(--muted); padding: 0 6px 0 8px; }
+
+main { padding: 20px 24px 32px; max-width: 1560px; margin: 0 auto; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.banner { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: var(--spam-soft); color: #991b1b; border: 1px solid #fecaca; }
+
+/* ── Live tab layout ────────────────────────────────────── */
+.live { display: grid; grid-template-columns: minmax(340px, 410px) minmax(0, 1fr); gap: 20px; align-items: start; }
+
+/* Chat */
+.chat { position: sticky; top: 86px; height: calc(100vh - 110px); min-height: 520px; display: flex; flex-direction: column; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 11px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #1e293b, #475569); color: #fff;
+  display: grid; place-items: center; font: 700 14px var(--mono); flex: none; }
+.chat-head b { display: block; font-size: 14.5px; }
+.chat-head small { color: var(--muted); font-size: 12px; }
+.online { margin-left: auto; font-size: 11.5px; color: var(--ham); display: flex; align-items: center; gap: 6px; }
+.online::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ham); }
+.messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #fbfcfd; }
+.pair { display: flex; flex-direction: column; gap: 6px; }
+.bubble { max-width: 90%; padding: 10px 13px; border-radius: 16px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere;
+  transition: box-shadow .2s; }
+.bubble.user { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 5px; cursor: pointer; }
+.bubble.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+.pair .bubble.bot { cursor: pointer; }
+.pair.selected .bubble { box-shadow: 0 0 0 2px var(--signal); }
+.bubble .meta { font-size: 11.5px; color: rgba(255, 255, 255, .62); margin-top: 5px; }
+.bubble.bot .mono { font: 12.5px/1.6 var(--mono); color: var(--ink-2); white-space: pre-wrap; }
+.bubble.error { color: #991b1b; background: var(--spam-soft); border-color: #fecaca; }
+.verdict-tag { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; }
+.verdict-tag.spam { color: var(--spam); }
+.verdict-tag.ham { color: var(--ham); }
+.outcome { display: inline-block; margin-top: 7px; font-size: 11.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
+.outcome.right { background: var(--ham-soft); border-color: #bbf7d0; color: #166534; }
+.outcome.wrong { background: var(--spam-soft); border-color: #fecaca; color: #991b1b; }
+.typing { display: flex; gap: 4px; padding: 13px 14px; }
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: blink 1.1s infinite ease-in-out; }
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.intro code { font-family: var(--mono); font-size: 12.5px; background: var(--signal-soft); padding: 1px 5px; border-radius: 5px; }
+
+.examples { padding: 10px 14px 2px; border-top: 1px solid var(--line); }
+.examples .hint { font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 12.5px;
+  display: inline-flex; align-items: center; gap: 7px; }
+.chip:hover { border-color: #cbd5e1; background: var(--soft); }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.dot.spam { background: var(--spam); }
+.dot.ham { background: var(--ham); }
+.composer { display: flex; gap: 8px; padding: 10px 14px 14px; }
+.composer input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font: inherit;
+  font-size: 14.5px; outline: none; background: #fff; }
+.composer input:focus { border-color: #94a3b8; box-shadow: 0 0 0 3px rgba(148, 163, 184, .25); }
+.composer button { border: 0; background: var(--ink); color: #fff; border-radius: 12px; padding: 0 18px; font-weight: 600; }
+.composer button:hover { background: #1e293b; }
+
+/* Thinking column */
+.thinking { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.stage-head { display: flex; align-items: center; gap: 12px; padding: 15px 18px 0; }
+.step { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center;
+  font-weight: 700; font-size: 14px; flex: none; }
+.stage-head h2 { margin: 0; font-size: 15.5px; letter-spacing: -.01em; }
+.stage-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.stage-body { padding: 14px 18px 18px; }
+
+.msg-view { font-size: 15.5px; line-height: 1.8; padding: 11px 14px; background: var(--soft); border: 1px solid var(--line);
+  border-radius: 10px; min-height: 50px; overflow-wrap: anywhere; }
+.msg-view.empty { color: var(--muted); font-style: italic; }
+mark.hl { color: inherit; background: none; border-radius: 4px; padding: 1px 1px; }
+.hl-K { background: color-mix(in srgb, var(--K) 15%, transparent) !important; box-shadow: inset 0 -2px 0 var(--K); }
+.hl-L { background: color-mix(in srgb, var(--L) 15%, transparent) !important; box-shadow: inset 0 -2px 0 var(--L); }
+.hl-N { background: color-mix(in srgb, var(--N) 15%, transparent) !important; box-shadow: inset 0 -2px 0 var(--N); }
+.hl-C { background: color-mix(in srgb, var(--C) 15%, transparent) !important; box-shadow: inset 0 -2px 0 var(--C); }
+.hl-U { text-decoration: underline dotted var(--U); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+.bits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.tile { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; min-width: 0;
+  transition: border-color .3s, box-shadow .3s, opacity .3s; }
+.tile-head { display: flex; align-items: baseline; gap: 7px; }
+.tile .sym { font: 700 17px var(--mono); color: var(--f); }
+.tile .name { font-size: 12.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .q { font-size: 11.5px; color: var(--muted); line-height: 1.3; min-height: 2.6em; margin-top: 2px; }
+.tile .val { font: 700 30px/1 var(--mono); margin: 7px 0 8px; color: #cbd5e1; transition: color .3s; }
+.tile.on { border-color: var(--f); box-shadow: inset 0 3px 0 var(--f); }
+.tile.on .val { color: var(--f); }
+.tile .ev { display: flex; flex-wrap: wrap; gap: 4px; min-height: 21px; }
+.tile .ev span { font: 11.5px/1.6 var(--mono); padding: 0 6px; border-radius: 6px; max-width: 100%; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; background: color-mix(in srgb, var(--f) 11%, transparent); color: var(--f); }
+.tile .ev span.none { background: none; color: #94a3b8; font-family: var(--sans); padding: 0; }
+.tile.disabled { opacity: .4; }
+
+/* Circuit */
+.circuit-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 18px; align-items: center; }
+svg.circuit { width: 100%; height: auto; display: block; }
+.circuit .wire { fill: none; stroke: var(--wire-off); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  transition: stroke .35s, stroke-width .35s, opacity .35s; }
+.circuit .wire.on { stroke: var(--signal); stroke-width: 4.5; filter: url(#glow); }
+.circuit .wire.off { stroke: #c9d1dc; stroke-dasharray: 2 7; }
+.circuit .gate { fill: #fff; stroke: #94a3b8; stroke-width: 2.5; transition: fill .35s, stroke .35s; }
+.circuit .gate.on { fill: var(--signal-soft); stroke: var(--signal-strong); }
+.circuit .gate.off { fill: #f8fafc; stroke: #a8b3c2; }
+.circuit .gname { font: 700 13px var(--sans); fill: #334155; text-anchor: middle; }
+.circuit .gsym { font: 700 16px var(--mono); fill: #334155; text-anchor: middle; }
+.circuit .in .sym { font: 700 17px var(--mono); }
+.circuit .in .q { font: 12px var(--sans); fill: var(--muted); }
+.circuit .in .badge { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.5; transition: fill .3s, stroke .3s; }
+.circuit .in .bitval { font: 700 14px var(--mono); fill: #94a3b8; text-anchor: middle; transition: fill .3s; }
+.circuit .in.on .badge { fill: var(--signal); stroke: var(--signal-strong); }
+.circuit .in.on .bitval { fill: #fff; }
+.circuit .in.off .bitval { fill: #475569; }
+.circuit .u-only { opacity: .18; transition: opacity .35s; }
+body.caps .circuit .u-only { opacity: 1; }
+.circuit .note { font: italic 11.5px var(--sans); fill: #94a3b8; }
+.circuit .vtag { font: 600 12.5px var(--mono); fill: var(--muted); }
+.circuit .vtag.on { fill: var(--signal-strong); }
+.circuit .out circle { fill: #e2e8f0; transition: fill .35s; }
+.circuit .out.spam circle { fill: var(--spam); }
+.circuit .out.ham circle { fill: var(--ham); }
+.circuit #outVal { font: 700 21px var(--mono); fill: #fff; text-anchor: middle; }
+.circuit .outlabel { font: 800 13px var(--sans); text-anchor: middle; letter-spacing: .03em; fill: var(--muted); }
+.circuit .outlabel.spam { fill: var(--spam); }
+.circuit .outlabel.ham { fill: var(--ham); }
+
+.working { font-family: var(--mono); border-left: 2px solid var(--line); padding-left: 16px; }
+.working .line { display: flex; flex-direction: column; padding: 6px 0; opacity: .22; transform: translateY(4px);
+  transition: opacity .4s, transform .4s; }
+.working .line.show { opacity: 1; transform: none; }
+.working .expr { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.working .why { font: 12px var(--sans); color: var(--muted); }
+.working .line.result.spam .expr { color: var(--spam); }
+.working .line.result.ham .expr { color: var(--ham); }
+
+.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.verdict-big { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 12px; font-weight: 800;
+  font-size: 22px; letter-spacing: .02em; transition: background .3s, color .3s; }
+.verdict-big.spam { background: var(--spam-soft); color: var(--spam); }
+.verdict-big.ham { background: var(--ham-soft); color: var(--ham); }
+.verdict-big.idle { background: #f1f5f9; color: var(--muted); font-size: 16px; font-weight: 600; }
+.verdict-text { margin: 12px 0 0; color: var(--ink-2); font-size: 14px; }
+.human { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--ink-2); }
+
+.truth-wrap { position: relative; max-height: 312px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+table.truth { width: 100%; border-collapse: collapse; font: 13px var(--mono); }
+.truth th { position: sticky; top: 0; z-index: 1; background: #f1f5f9; font: 600 11px var(--sans); color: var(--muted);
+  text-transform: uppercase; letter-spacing: .05em; padding: 7px 8px; text-align: center; }
+.truth td { text-align: center; padding: 4px 8px; border-top: 1px solid #f1f5f9; color: var(--ink-2); }
+.truth td.out1 { color: var(--spam); font-weight: 700; }
+.truth td.out0 { color: #94a3b8; }
+.truth td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.truth td.zero { color: #cbd5e1; }
+.truth tr.current td { background: var(--signal-soft); color: var(--ink); }
+.truth tr.current td:first-child { box-shadow: inset 4px 0 0 var(--signal-strong); }
+.table-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); min-height: 2.8em; }
+
+/* ── Experiment tab ─────────────────────────────────────── */
+.exp-intro h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.02em; }
+.exp-intro p { margin: 0 0 18px; color: var(--ink-2); max-width: 820px; }
+.exp-intro code, .exp-note code { font-family: var(--mono); font-size: 13px; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.metric { padding: 16px 18px; }
+.m-name { font-size: 13px; font-weight: 600; color: var(--muted); }
+.m-val { font: 700 34px/1.15 var(--sans); letter-spacing: -.02em; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.m-formula { font: 12.5px var(--mono); color: var(--ink-2); }
+.m-note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.exp-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.pad { padding: 18px; }
+.pad h3 { margin: 0 0 12px; font-size: 15px; }
+svg.venn { width: 100%; height: auto; display: block; }
+.venn .u { fill: #fbfcfd; stroke: #cbd5e1; stroke-width: 1.5; }
+.venn .a { fill: rgba(79, 70, 229, .16); stroke: var(--K); stroke-width: 2; }
+.venn .p { fill: rgba(245, 158, 11, .2); stroke: var(--signal-strong); stroke-width: 2; }
+.venn text { text-anchor: middle; font-family: var(--sans); }
+.venn .lbl { font-size: 13px; font-weight: 700; }
+.venn .lbl.left { text-anchor: start; font-weight: 500; fill: var(--muted); }
+.venn .a-t { fill: var(--K); }
+.venn .p-t { fill: var(--signal-strong); }
+.venn .n { font-size: 24px; font-weight: 800; fill: var(--ink); }
+.venn .s { font-size: 11.5px; fill: var(--ink-2); font-family: var(--mono); }
+table.sets, table.compare { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.sets th, .sets td, .compare th, .compare td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef0f3; }
+.sets th, .compare th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+.sets td.set { font-family: var(--mono); }
+.sets td.n, .compare td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.compare th.n { text-align: right; text-transform: none; letter-spacing: 0; font: 600 12.5px var(--mono); }
+.compare .sel { background: var(--signal-soft); }
+.compare th.sel { color: var(--signal-strong); }
+.insights { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.insights li { font-size: 13.5px; color: var(--ink-2); padding-left: 16px; position: relative; }
+.insights li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
+.exp-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+@media (max-width: 1180px) {
+  .circuit-wrap { grid-template-columns: 1fr; }
+  .working { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 8px; }
+}
+@media (max-width: 1000px) {
+  .live { grid-template-columns: 1fr; }
+  .chat { position: static; height: 600px; }
+  .lower, .exp-grid { grid-template-columns: 1fr; }
+  .bits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .top { padding: 10px 16px; }
+  main { padding: 16px; }
+  .bits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">∧∨</div>
+    <div>
+      <h1>Boolean Spam Bot</h1>
+      <p>A machine that decides with one expression of true and false</p>
+    </div>
+  </div>
+  <div class="seg" role="tablist" aria-label="View">
+    <button role="tab" aria-selected="true" data-tab="live">Live bot</button>
+    <button role="tab" aria-selected="false" data-tab="experiment">Experiment results</button>
+  </div>
+  <div class="seg" role="group" aria-label="Rule">
+    <span class="seg-label">Rule</span>
+    <button class="mono" data-rule="main" aria-pressed="true">K ∧ (L ∨ N ∨ C)</button>
+    <button class="mono" data-rule="caps" aria-pressed="false">K ∧ (L ∨ N ∨ C ∨ U)</button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner" hidden></div>
+
+  <!-- ══ Live bot ══════════════════════════════════════════ -->
+  <section id="tab-live" class="live">
+    <div class="chat card">
+      <div class="chat-head">
+        <div class="avatar" aria-hidden="true">∧</div>
+        <div><b>Boolean bot</b><small>Same code as the experiment</small></div>
+        <span class="online">running locally</span>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="examples">
+        <div class="hint">Try a real message from the dataset:</div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="input" maxlength="2000" placeholder="Type any message…" aria-label="Message">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <div class="thinking">
+      <article class="card">
+        <div class="stage-head">
+          <span class="step">1</span>
+          <div><h2>Perception</h2><p>The message is reduced to yes/no bits. Everything else is thrown away.</p></div>
+        </div>
+        <div class="stage-body">
+          <div class="msg-view empty" id="msgView">Send a message or pick an example to see what the bot notices.</div>
+          <div class="bits" id="bits"></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="stage-head">
+          <span class="step">2</span>
+          <div><h2>Reasoning</h2><p>One Boolean expression, drawn as logic gates. A lit wire carries 1, a dotted wire carries 0.</p></div>
+        </div>
+        <div class="stage-body circuit-wrap">
+          <svg id="circuit" class="circuit" viewBox="0 0 790 300" role="img"
+               aria-label="Logic circuit: the bits L, N and C enter an OR gate; its output and K enter an AND gate, whose output is the verdict.">
+            <defs>
+              <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="790" height="300">
+                <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <text class="note" x="350" y="66" text-anchor="middle">vocabulary: does it sound like spam?</text>
+            <text class="note" x="360" y="292" text-anchor="middle">payload: does it want a click, a call or a payment?</text>
+
+            <!-- wires first, so the gates cover their ends -->
+            <path class="wire" data-w="K" d="M178 80 H526"/>
+            <path class="wire" data-w="L" d="M178 168 H316"/>
+            <path class="wire" data-w="N" d="M178 196 H318"/>
+            <path class="wire" data-w="C" d="M178 224 H318"/>
+            <path class="wire u-only" data-w="U" d="M178 252 H316"/>
+            <path class="wire" data-w="OR" d="M420 210 H470 V140 H526"/>
+            <path class="wire" data-w="AND" d="M620 110 H694"/>
+
+            <!-- inputs -->
+            <g class="in" data-s="K" transform="translate(0 80)">
+              <text class="sym" x="12" y="6" style="fill: var(--K)">K</text>
+              <text class="q" x="34" y="5">spam keyword?</text>
+              <rect class="badge" x="150" y="-12" width="28" height="24" rx="6"/>
+              <text class="bitval" x="164" y="5">?</text>
+            </g>
+            <g class="in" data-s="L" transform="translate(0 168)">
+              <text class="sym" x="12" y="6" style="fill: var(--L)">L</text>
+              <text class="q" x="34" y="5">web link?</text>
+              <rect class="badge" x="150" y="-12" width="28" height="24" rx="6"/>
+              <text class="bitval" x="164" y="5">?</text>
+            </g>
+            <g class="in" data-s="N" transform="translate(0 196)">
+              <text class="sym" x="12" y="6" style="fill: var(--N)">N</text>
+              <text class="q" x="34" y="5">long number?</text>
+              <rect class="badge" x="150" y="-12" width="28" height="24" rx="6"/>
+              <text class="bitval" x="164" y="5">?</text>
+            </g>
+            <g class="in" data-s="C" transform="translate(0 224)">
+              <text class="sym" x="12" y="6" style="fill: var(--C)">C</text>
+              <text class="q" x="34" y="5">price / currency?</text>
+              <rect class="badge" x="150" y="-12" width="28" height="24" rx="6"/>
+              <text class="bitval" x="164" y="5">?</text>
+            </g>
+            <g class="in u-only" data-s="U" transform="translate(0 252)">
+              <text class="sym" x="12" y="6" style="fill: var(--U)">U</text>
+              <text class="q" x="34" y="5">CAPITALS?</text>
+              <rect class="badge" x="150" y="-12" width="28" height="24" rx="6"/>
+              <text class="bitval" x="164" y="5">?</text>
+            </g>
+
+            <!-- gates -->
+            <path id="gOR" class="gate" d="M300 150 Q372 150 420 210 Q372 270 300 270 Q326 210 300 150 Z"/>
+            <text class="gname" x="352" y="205">OR</text>
+            <text class="gsym" x="352" y="226">∨</text>
+            <path id="gAND" class="gate" d="M520 60 H570 A50 50 0 0 1 570 160 H520 Z"/>
+            <text class="gname" x="558" y="105">AND</text>
+            <text class="gsym" x="558" y="127">∧</text>
+
+            <!-- intermediate values -->
+            <text class="vtag" id="orTag" x="478" y="232"></text>
+            <text class="vtag" id="andTag" x="657" y="98" text-anchor="middle"></text>
+
+            <!-- output -->
+            <g id="gOut" class="out"><circle cx="724" cy="110" r="25"/><text id="outVal" x="724" y="117">?</text></g>
+            <text id="outLabel" class="outlabel" x="724" y="160"></text>
+          </svg>
+          <div class="working" id="working"></div>
+        </div>
+      </article>
+
+      <div class="lower">
+        <article class="card">
+          <div class="stage-head">
+            <span class="step">3</span>
+            <div><h2>Verdict</h2><p>The value of the expression. Same message in, same verdict out.</p></div>
+          </div>
+          <div class="stage-body" id="verdict"></div>
+        </article>
+        <article class="card">
+          <div class="stage-head">
+            <span class="step">∀</span>
+            <div><h2 id="tableTitle">Truth table</h2><p>Every state of mind the bot can be in</p></div>
+          </div>
+          <div class="stage-body">
+            <div class="truth-wrap" id="truthWrap"><table class="truth" id="truth"></table></div>
+            <p class="table-note" id="tableNote"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ Experiment ════════════════════════════════════════ -->
+  <section id="tab-experiment" hidden>
+    <div id="exp"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const FEATURES = ["K", "L", "N", "C", "U"];
+const SHORT = { K: "spam keyword", L: "web link", N: "long number", C: "price / currency", U: "capitals" };
+const QUESTIONS = {
+  K: "Does it contain a spam keyword?",
+  L: "Does it contain a web link?",
+  N: "Does it contain 5+ digits in a row?",
+  C: "Does it contain a price or currency?",
+  U: "Does it shout in CAPITALS?",
+};
+const HIGHLIGHT_PRIORITY = ["K", "N", "C", "L"];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const state = { model: null, rule: "main", entries: [], selected: null, timers: [], nextId: 1, intro: null };
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const fmt = (n) => Number(n).toLocaleString("en-GB");
+const pct = (x) => (100 * x).toFixed(1) + "%";
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value == null || value === false) continue;
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? "" : value);
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+async function api(path, body) {
+  const options = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data;
+}
+
+function showBanner(text) {
+  const banner = $("#banner");
+  banner.textContent = text;
+  banner.hidden = false;
+}
+
+const currentRule = () => state.model.rules[state.rule];
+const selectedEntry = () => state.entries.find((e) => e.id === state.selected);
+
+function outcome(spam, label) {
+  if (spam && label === "spam") return { right: true, text: "True positive: spam caught (A ∩ P)" };
+  if (!spam && label === "ham") return { right: true, text: "True negative: ham passed through" };
+  if (spam) return { right: false, text: "False positive: ham flagged as spam (P \\ A)" };
+  return { right: false, text: "False negative: spam missed (A \\ P)" };
+}
+
+/* ── Chat ─────────────────────────────────────────────── */
+
+function buildIntro() {
+  state.intro = el("div", { class: "bubble bot intro" },
+    "Hi! I decide whether a message is spam using one Boolean expression: ",
+    el("code", { text: "Spam = K ∧ (L ∨ N ∨ C)" }),
+    ". Send me anything, or try a real message below. Click any message to replay how I thought about it.");
+}
+
+function buildChips() {
+  const box = $("#chips");
+  for (const ex of state.model.examples) {
+    box.append(el("button", { class: "chip", type: "button", title: ex.text, onclick: () => send(ex.text, ex) },
+      el("span", { class: "dot " + ex.label }), ex.title));
+  }
+}
+
+function botBubble(entry, onclick) {
+  const rule = currentRule();
+  const a = entry.analysis;
+  const r = a.rules[state.rule];
+  const bits = rule.inputs.map((s) => `${s}=${a.bits[s]}`).join("  ");
+  const working = `${rule.formula} = ${r.working[0]} = ${r.working[r.working.length - 1]}`;
+  const node = el("div", { class: "bubble bot", onclick },
+    el("div", { class: "verdict-tag " + (r.spam ? "spam" : "ham"), text: r.spam ? "SPAM 🚫" : "NOT SPAM ✅" }),
+    el("div", { class: "mono", text: bits + "\n" + working }));
+  if (entry.label) {
+    const o = outcome(r.spam, entry.label);
+    node.append(el("div", { class: "outcome " + (o.right ? "right" : "wrong"), text: o.text }));
+  }
+  return node;
+}
+
+function pairNode(entry) {
+  const select = () => { state.selected = entry.id; renderMessages(false); paint(true); };
+  const user = el("div", { class: "bubble user", onclick: select, title: "Show how the bot thought about this" },
+    entry.text,
+    entry.line ? el("div", { class: "meta", text: `Dataset line ${entry.line} · labelled ${entry.label} by a human` }) : null);
+  let bot;
+  if (entry.error) bot = el("div", { class: "bubble bot error", text: entry.error });
+  else if (!entry.analysis) bot = el("div", { class: "bubble bot typing", "aria-label": "thinking" }, el("span"), el("span"), el("span"));
+  else bot = botBubble(entry, select);
+  return el("div", { class: "pair" + (entry.id === state.selected ? " selected" : "") }, user, bot);
+}
+
+function renderMessages(scrollToEnd) {
+  const box = $("#messages");
+  const top = box.scrollTop;
+  box.replaceChildren(state.intro, ...state.entries.map(pairNode));
+  box.scrollTop = scrollToEnd ? box.scrollHeight : top;
+}
+
+async function send(text, example = null) {
+  const entry = { id: state.nextId++, text, label: example?.label ?? null, line: example?.line ?? null,
+                  analysis: null, error: null };
+  state.entries.push(entry);
+  state.selected = entry.id;
+  renderMessages(true);
+  try {
+    const [analysis] = await Promise.all([api("/api/classify", { text }), wait(reduceMotion ? 0 : 420)]);
+    entry.analysis = analysis;
+  } catch (err) {
+    entry.error = err.message.includes("fetch") ? "The bot is not reachable. Is app.py still running?" : err.message;
+  }
+  renderMessages(true);
+  if (state.selected === entry.id) paint(true);
+}
+
+/* ── Perception ───────────────────────────────────────── */
+
+function buildTiles() {
+  const box = $("#bits");
+  for (const s of FEATURES) {
+    box.append(el("div", { class: "tile", "data-s": s, style: `--f: var(--${s})` },
+      el("div", { class: "tile-head" }, el("span", { class: "sym", text: s }), el("span", { class: "name", text: SHORT[s] })),
+      el("div", { class: "q", text: QUESTIONS[s] }),
+      el("div", { class: "val", text: "–" }),
+      el("div", { class: "ev" })));
+  }
+}
+
+function setTiles(a) {
+  const caps = state.rule === "caps";
+  for (const tile of document.querySelectorAll(".tile")) {
+    const s = tile.dataset.s;
+    const used = s !== "U" || caps;
+    tile.classList.toggle("disabled", !used);
+    tile.classList.toggle("on", Boolean(a && used && a.bits[s]));
+    tile.querySelector(".val").textContent = a ? String(a.bits[s]) : "–";
+    const items = a ? a.evidence[s] : [];
+    const ev = tile.querySelector(".ev");
+    if (!a) ev.replaceChildren(el("span", { class: "none", text: used ? "" : "only in the U rule" }));
+    else if (!used) ev.replaceChildren(el("span", { class: "none", text: "not used by this rule" }));
+    else if (!items.length) ev.replaceChildren(el("span", { class: "none", text: "nothing found" }));
+    else ev.replaceChildren(...items.slice(0, 3).map((t) => el("span", { text: t, title: t })),
+      ...(items.length > 3 ? [el("span", { text: `+${items.length - 3}` })] : []));
+  }
+}
+
+function renderMessageView(a) {
+  const box = $("#msgView");
+  if (!a) {
+    box.className = "msg-view empty";
+    box.textContent = "Send a message or pick an example to see what the bot notices.";
+    return;
+  }
+  const features = state.rule === "caps" ? FEATURES : FEATURES.slice(0, 4);
+  const chars = Array.from(a.text);  // code points, matching the server's positions
+  const marks = chars.map(() => new Set());
+  for (const f of features) {
+    for (const [start, end] of a.spans[f] || []) {
+      for (let i = start; i < end && i < chars.length; i++) marks[i].add(f);
+    }
+  }
+  const segments = [];
+  chars.forEach((ch, i) => {
+    const key = [...marks[i]].sort().join("");
+    const last = segments[segments.length - 1];
+    if (last && last.key === key) last.text += ch;
+    else segments.push({ key, feats: [...marks[i]], text: ch });
+  });
+  box.className = "msg-view";
+  box.replaceChildren(...segments.map((seg) => {
+    if (!seg.feats.length) return document.createTextNode(seg.text);
+    const main = HIGHLIGHT_PRIORITY.find((f) => seg.feats.includes(f));
+    const classes = ["hl"];
+    if (main) classes.push("hl-" + main);
+    if (seg.feats.includes("U")) classes.push("hl-U");
+    return el("mark", { class: classes.join(" "), title: seg.feats.map((f) => `${f}: ${SHORT[f]}`).join(", "), text: seg.text });
+  }));
+}
+
+/* ── Reasoning: the circuit ───────────────────────────── */
+
+const svgPart = (sel) => $("#circuit").querySelector(sel);
+
+function resetCircuit() {
+  const svg = $("#circuit");
+  svg.querySelectorAll(".wire, .gate, .in, .vtag").forEach((n) => n.classList.remove("on", "off"));
+  svg.querySelectorAll(".in .bitval").forEach((t) => { t.textContent = "?"; });
+  const payload = currentRule().payload.join(" ∨ ");
+  $("#orTag").textContent = payload;
+  $("#andTag").textContent = "";
+  $("#gOut").classList.remove("spam", "ham");
+  $("#outVal").textContent = "?";
+  const label = $("#outLabel");
+  label.textContent = "";
+  label.classList.remove("spam", "ham");
+}
+
+function travel(path) {
+  if (reduceMotion) return;
+  const length = path.getTotalLength();
+  path.style.transition = "none";
+  path.style.strokeDasharray = `${length}`;
+  path.style.strokeDashoffset = `${length}`;
+  path.getBoundingClientRect();
+  path.style.transition = "stroke-dashoffset .45s ease-out";
+  path.style.strokeDashoffset = "0";
+  setTimeout(() => { path.style.strokeDasharray = ""; path.style.strokeDashoffset = ""; path.style.transition = ""; }, 520);
+}
+
+function setWire(name, value, animate) {
+  const wire = svgPart(`[data-w="${name}"]`);
+  wire.classList.add(value ? "on" : "off");
+  if (value && animate) travel(wire);
+}
+
+function setInputs(a, animate) {
+  const caps = state.rule === "caps";
+  for (const s of FEATURES) {
+    if (s === "U" && !caps) continue;
+    const g = svgPart(`.in[data-s="${s}"]`);
+    g.classList.add(a.bits[s] ? "on" : "off");
+    g.querySelector(".bitval").textContent = String(a.bits[s]);
+    setWire(s, a.bits[s], animate);
+  }
+}
+
+function setOr(value, animate) {
+  $("#gOR").classList.add(value ? "on" : "off");
+  setWire("OR", value, animate);
+  const tag = $("#orTag");
+  tag.textContent = `${currentRule().payload.join(" ∨ ")} = ${value}`;
+  tag.classList.add(value ? "on" : "off");
+}
+
+function setAnd(value, animate) {
+  $("#gAND").classList.add(value ? "on" : "off");
+  setWire("AND", value, animate);
+  const tag = $("#andTag");
+  tag.textContent = `= ${value}`;
+  tag.classList.add(value ? "on" : "off");
+}
+
+function setOutput(spam) {
+  $("#gOut").classList.add(spam ? "spam" : "ham");
+  $("#outVal").textContent = String(spam);
+  const label = $("#outLabel");
+  label.textContent = spam ? "SPAM" : "NOT SPAM";
+  label.classList.add(spam ? "spam" : "ham");
+}
+
+function renderWorking(a) {
+  const rule = currentRule();
+  const r = a ? a.rules[state.rule] : null;
+  const n = rule.inputs.length;
+  const lines = [
+    { expr: rule.formula, why: "the bot's only rule" },
+    { expr: "= " + (r ? r.working[0] : "?"), why: `substitute the ${n === 4 ? "four" : "five"} bits` },
+    { expr: "= " + (r ? r.working[1] : "?"), why: `OR: is at least one of ${rule.payload.join(", ")} true?` },
+    { expr: "= " + (r ? r.working[2] : "?"), why: "AND: do both kinds of evidence agree?" },
+  ];
+  $("#working").replaceChildren(...lines.map((line, i) => el("div", {
+    class: "line" + (i === 0 ? " show" : "") + (i === 3 && r ? " result " + (r.spam ? "spam" : "ham") : ""),
+  }, el("span", { class: "expr", text: line.expr }), el("span", { class: "why", text: line.why }))));
+}
+
+const showLine = (i) => $("#working").children[i]?.classList.add("show");
+
+/* ── Verdict and truth table ──────────────────────────── */
+
+function renderVerdict(entry) {
+  const box = $("#verdict");
+  const a = entry?.analysis;
+  if (!a) {
+    box.replaceChildren(el("div", { class: "verdict-big idle", text: "Waiting for a message" }),
+      el("p", { class: "verdict-text", text: "Send a message or pick one of the real examples to watch the bot decide." }));
+    return;
+  }
+  const r = a.rules[state.rule];
+  const payload = currentRule().payload.join(" ∨ ");
+  let why;
+  if (r.spam) why = `K = 1 and ${payload} = 1: the message sounds like spam and wants you to click, call or pay. Both kinds of evidence agree, so the AND gate outputs 1.`;
+  else if (!a.bits.K && r.or) why = `There is a payload (${payload} = 1) but no spam keyword (K = 0), so the AND gate outputs 0.`;
+  else if (a.bits.K && !r.or) why = `It uses spam vocabulary (K = 1) but asks for nothing (${payload} = 0), so the AND gate outputs 0.`;
+  else why = "Neither kind of evidence is present, so the AND gate outputs 0.";
+  const nodes = [
+    el("div", { class: "verdict-big " + (r.spam ? "spam" : "ham"), text: r.spam ? "SPAM 🚫" : "NOT SPAM ✅" }),
+    el("p", { class: "verdict-text", text: why }),
+  ];
+  if (entry.label) {
+    const o = outcome(r.spam, entry.label);
+    nodes.push(el("div", { class: "human" },
+      `A human labelled this message (dataset line ${entry.line}) as `, el("b", { text: entry.label }), ".",
+      el("br"), el("span", { class: "outcome " + (o.right ? "right" : "wrong"), text: o.text })));
+  }
+  box.replaceChildren(...nodes);
+}
+
+function renderTable() {
+  const rule = currentRule();
+  const hasData = Boolean(state.model.dataset);
+  const head = el("tr", {},
+    el("th", { text: "Row" }),
+    rule.inputs.map((s) => el("th", { text: s, style: `color: var(--${s})` })),
+    el("th", { text: "Spam" }),
+    hasData ? el("th", { text: "Real spam" }) : null,
+    hasData ? el("th", { text: "Real ham" }) : null);
+  const body = rule.rows.map((row) => el("tr", { "data-row": row.row },
+    el("td", { text: row.row }),
+    rule.inputs.map((s) => el("td", { text: row.bits[s] })),
+    el("td", { class: row.out ? "out1" : "out0", text: row.out }),
+    hasData ? el("td", { class: "num" + (row.spam ? "" : " zero"), text: fmt(row.spam) }) : null,
+    hasData ? el("td", { class: "num" + (row.ham ? "" : " zero"), text: fmt(row.ham) }) : null));
+  $("#truth").replaceChildren(el("thead", {}, head), el("tbody", {}, body));
+  $("#tableTitle").textContent = `Truth table · ${rule.rows.length} rows`;
+}
+
+function markRow(row) {
+  const table = $("#truth");
+  table.querySelectorAll("tr.current").forEach((tr) => tr.classList.remove("current"));
+  const rule = currentRule();
+  const fires = rule.rows.filter((r) => r.out).length;
+  const note = $("#tableNote");
+  if (!row) {
+    note.textContent = `${rule.rows.length} possible combinations of ${rule.inputs.length} bits. The rule outputs 1 on ${fires} of them.`;
+    return;
+  }
+  const tr = table.querySelector(`tr[data-row="${row}"]`);
+  tr.classList.add("current");
+  const wrap = $("#truthWrap");
+  wrap.scrollTo({ top: Math.max(0, tr.offsetTop - wrap.clientHeight / 2 + tr.offsetHeight), behavior: reduceMotion ? "auto" : "smooth" });
+  const data = rule.rows[row - 1];
+  note.textContent = state.model.dataset
+    ? `This message lands in row ${row}. In the experiment, ${fmt(data.spam)} spam and ${fmt(data.ham)} ham messages looked exactly like this to the bot.`
+    : `This message lands in row ${row}.`;
+}
+
+/* ── Paint the whole thinking column ──────────────────── */
+
+function paint(animate) {
+  state.timers.forEach(clearTimeout);
+  state.timers = [];
+  const entry = selectedEntry();
+  const a = entry?.analysis;
+  resetCircuit();
+  renderWorking(a);
+  renderMessageView(a);
+  markRow(null);
+  if (!a) { setTiles(null); renderVerdict(null); return; }
+
+  const r = a.rules[state.rule];
+  const motion = animate && !reduceMotion;
+  const at = (ms, fn) => (motion ? state.timers.push(setTimeout(fn, ms)) : fn());
+  setTiles(null);
+  renderVerdict(null);
+  at(80, () => { setTiles(a); setInputs(a, motion); showLine(1); });
+  at(700, () => { setOr(r.or, motion); showLine(2); });
+  at(1250, () => { setAnd(r.spam, motion); showLine(3); });
+  at(1700, () => { setOutput(r.spam); renderVerdict(entry); markRow(r.row); });
+}
+
+/* ── Experiment tab ───────────────────────────────────── */
+
+function vennSvg(x, total) {
+  return `<svg class="venn" viewBox="0 0 560 320" role="img" aria-label="Venn diagram of actual spam A and predicted spam P">
+    <rect class="u" x="8" y="8" width="544" height="304" rx="14"/>
+    <text class="lbl left" x="26" y="294">U · all ${fmt(total)} messages</text>
+    <circle class="a" cx="222" cy="160" r="108"/>
+    <circle class="p" cx="338" cy="160" r="108"/>
+    <text class="lbl a-t" x="170" y="38">A · actually spam</text>
+    <text class="lbl p-t" x="392" y="38">P · predicted spam</text>
+    <text class="n" x="164" y="160">${fmt(x.fn)}</text><text class="s" x="164" y="182">FN = A \\ P</text>
+    <text class="n" x="280" y="160">${fmt(x.tp)}</text><text class="s" x="280" y="182">TP = A ∩ P</text>
+    <text class="n" x="398" y="160">${fmt(x.fp)}</text><text class="s" x="398" y="182">FP = P \\ A</text>
+    <text class="n" x="490" y="262">${fmt(x.tn)}</text><text class="s" x="490" y="284">TN = U \\ (A ∪ P)</text>
+  </svg>`;
+}
+
+function renderExperiment() {
+  const box = $("#exp");
+  const m = state.model;
+  if (!m.dataset) {
+    box.replaceChildren(el("div", { class: "card pad",
+      text: "The experiment results need the dataset. Run python experiment.py once with an internet connection, then restart the app." }));
+    return;
+  }
+  const rule = currentRule();
+  const x = rule.metrics;
+  const d = m.dataset;
+  const main = m.rules.main.metrics;
+  const caps = m.rules.caps.metrics;
+
+  const intro = el("div", { class: "exp-intro" },
+    el("h2", { text: `How the rule did on ${fmt(d.messages)} real SMS messages` }),
+    el("p", {}, "The bot classified every message in the UCI SMS Spam Collection (",
+      `${fmt(d.spam)} spam, ${fmt(d.ham)} ham, each labelled by a human). Rule shown: `,
+      el("code", { text: rule.formula }), ". Use the switch at the top to compare the two rules."));
+
+  const metric = (name, value, formula, note) => el("div", { class: "metric card" },
+    el("div", { class: "m-name", text: name }), el("div", { class: "m-val", text: value }),
+    el("div", { class: "m-formula", text: formula }), el("div", { class: "m-note", text: note }));
+  const metrics = el("div", { class: "metrics" },
+    metric("Accuracy", pct(x.accuracy), "(TP + TN) / total", "of all messages, how many the bot got right"),
+    metric("Precision", pct(x.precision), "TP / (TP + FP)", "of the messages it flagged, how many were really spam"),
+    metric("Recall", pct(x.recall), "TP / (TP + FN)", "of the real spam, how much it caught"),
+    metric("F1 score", x.f1.toFixed(3), "2PR / (P + R)", "one number balancing precision and recall"));
+
+  const venn = el("div", { class: "card pad" }, el("h3", { text: "Figure 1 · actual spam A and predicted spam P" }));
+  venn.insertAdjacentHTML("beforeend", vennSvg(x, d.messages));
+  venn.append(el("p", { class: "exp-note", text: "Region sizes are not drawn to scale." }));
+
+  const setRow = (name, set, meaning, n) => el("tr", {},
+    el("td", { text: name }), el("td", { class: "set", text: set }), el("td", { text: meaning }), el("td", { class: "n", text: fmt(n) }));
+  const insights = [
+    `The bot flagged ${fmt(x.tp + x.fp)} messages, and only ${fmt(x.fp)} of them were ham: the AND gate only fires when two kinds of evidence agree.`,
+    `It missed ${fmt(x.fn)} of the ${fmt(d.spam)} spam messages. ${fmt(rule.fn_without_keyword)} of those have K = 0, and ${fmt(rule.fn_without_keyword_with_number)} of them still contain a long number: the keyword test failed, so the AND gate blocked them.`,
+    `Adding U to the OR gate catches ${fmt(caps.tp - main.tp)} more spam but also flags ${fmt(caps.fp - main.fp)} more ham. A bigger OR can only turn 0s into 1s.`,
+  ];
+  const sets = el("div", { class: "card pad" },
+    el("h3", { text: "Outcomes as sets" }),
+    el("table", { class: "sets" },
+      el("thead", {}, el("tr", {}, el("th", { text: "Outcome" }), el("th", { text: "Set" }), el("th", { text: "Meaning" }), el("th", { class: "n", text: "Messages" }))),
+      el("tbody", {},
+        setRow("True positive", "A ∩ P", "spam, correctly caught", x.tp),
+        setRow("False positive", "P \\ A", "ham, wrongly flagged", x.fp),
+        setRow("False negative", "A \\ P", "spam, missed", x.fn),
+        setRow("True negative", "U \\ (A ∪ P)", "ham, correctly passed", x.tn))),
+    el("ul", { class: "insights" }, insights.map((t) => el("li", { text: t }))));
+
+  const rows = [
+    ["True positives", "tp", fmt], ["False positives", "fp", fmt], ["False negatives", "fn", fmt], ["True negatives", "tn", fmt],
+    ["Accuracy", "accuracy", pct], ["Precision", "precision", pct], ["Recall", "recall", pct], ["F1 score", "f1", (v) => v.toFixed(3)],
+  ];
+  const selMain = state.rule === "main" ? "sel" : null;
+  const selCaps = state.rule === "caps" ? "sel" : null;
+  const compare = el("div", { class: "card pad" },
+    el("h3", { text: "The two rules side by side" }),
+    el("table", { class: "compare" },
+      el("thead", {}, el("tr", {}, el("th", { text: "" }),
+        el("th", { class: "n " + (selMain || ""), text: m.rules.main.formula }),
+        el("th", { class: "n " + (selCaps || ""), text: m.rules.caps.formula }))),
+      el("tbody", {}, rows.map(([name, key, f]) => el("tr", {},
+        el("td", { text: name }),
+        el("td", { class: "n " + (selMain || ""), text: f(main[key]) }),
+        el("td", { class: "n " + (selCaps || ""), text: f(caps[key]) }))))),
+    el("p", { class: "exp-note" }, "Produced by the same code as ", el("code", { text: "python experiment.py" }),
+      ", so these numbers match results/report.md."));
+
+  box.replaceChildren(intro, metrics, el("div", { class: "exp-grid" }, venn, sets), compare);
+}
+
+/* ── Controls ─────────────────────────────────────────── */
+
+function setRule(rule) {
+  if (rule === state.rule) return;
+  state.rule = rule;
+  document.body.classList.toggle("caps", rule === "caps");
+  document.querySelectorAll("[data-rule]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rule === rule)));
+  renderTable();
+  renderMessages(false);
+  renderExperiment();
+  paint(true);
+}
+
+function setTab(tab) {
+  document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  $("#tab-live").hidden = tab !== "live";
+  $("#tab-experiment").hidden = tab !== "experiment";
+  window.scrollTo({ top: 0 });
+}
+
+async function init() {
+  buildIntro();
+  buildTiles();
+  document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  document.querySelectorAll("[data-rule]").forEach((b) => b.addEventListener("click", () => setRule(b.dataset.rule)));
+  $("#composer").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const input = $("#input");
+    const text = input.value.trim();
+    if (!text || !state.model) return;
+    input.value = "";
+    send(text);
+  });
+  try {
+    state.model = await api("/api/model");
+  } catch {
+    showBanner("Could not reach the bot. Start it with: python app.py");
+    return;
+  }
+  if (!state.model.dataset) showBanner("The dataset is not available, so experiment numbers are hidden. Run python experiment.py once with internet.");
+  buildChips();
+  renderMessages(false);
+  renderTable();
+  renderExperiment();
+  paint(false);
+  $("#input").focus();
+}
+
+init();
+</script>
+</body>
+</html>

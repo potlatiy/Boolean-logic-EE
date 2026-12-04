@@ -40,6 +40,17 @@ FN = A - P          # A \ P
 TN = U - (A | P)    # U \ (A ∪ P)
 ```
 
+## Demo app (for presenting)
+
+A local web app with a chat box for the bot and a live picture of how it thinks. No Telegram token or internet is needed once the dataset has been downloaded.
+
+- **Start it:** double-click `Start demo.command` in Finder, or run `python app.py`. It opens http://127.0.0.1:8000 in your browser. Close the Terminal window (or press Ctrl+C) to stop it.
+- **Live bot tab:** type a message or click one of the five real dataset messages (one for each outcome: caught spam, ham, false alarm and two kinds of missed spam). The right side animates the thinking. (1) Perception highlights the words that set each bit. (2) Reasoning lights up the wires of the OR and AND gates and shows the working. (3) The verdict, with the human label for dataset messages. The truth table highlights the message's row and shows how many real messages landed in it.
+- **Rule switch:** flip between `K ∧ (L ∨ N ∨ C)` and `K ∧ (L ∨ N ∨ C ∨ U)` to see an extra OR input change the verdicts.
+- **Experiment results tab:** accuracy, precision, recall, F1, the Venn diagram of A and P, and the two rules side by side. These are computed by the same code as `experiment.py`.
+
+The app ([app.py](app.py) and [app/index.html](app/index.html)) calls `features.py` and `rules.py` directly, so it always makes the same decisions as the experiment. `tests/test_app.py` checks this.
+
 ## Short version for the essay
 
 [ee_bot.py](ee_bot.py) is the whole bot in about 80 lines, short enough to print in the essay: the four feature questions, the one-line rule, and a Telegram handler that replies with the working, for example:

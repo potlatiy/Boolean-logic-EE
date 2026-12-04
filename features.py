@@ -117,6 +117,34 @@ FEATURES: dict[str, Feature] = {
 }
 
 
+def _trim(text: str, start: int, end: int) -> tuple[int, int]:
+    while start < end and text[start].isspace():
+        start += 1
+    while end > start and text[end - 1].isspace():
+        end -= 1
+    return start, end
+
+
+def locate(text: str) -> dict[str, list[tuple[int, int]]]:
+    """Where each feature's evidence sits in the text, as (start, end) positions.
+
+    Used by the demo app to highlight the words that set each bit. It finds
+    exactly the same matches as the find_* functions above.
+    """
+    # Lower-case character by character so positions stay aligned with `text`.
+    lowered = "".join(ch.lower() if len(ch.lower()) == 1 else ch for ch in text).translate(_APOSTROPHES)
+    spans = {
+        "K": [m.span() for m in _WORD.finditer(lowered) if m.group(0) in SPAM_KEYWORDS],
+        "L": [m.span() for m in _LINK.finditer(text)],
+        "N": [m.span() for m in _LONG_NUMBER.finditer(text)],
+        "C": [_trim(text, *m.span()) for m in _CURRENCY.finditer(text)],
+        "U": [m.span() for m in _SHOUTED_WORD.finditer(text)],
+    }
+    if len(spans["U"]) < 2:
+        spans["U"] = []
+    return spans
+
+
 def evidence(text: str) -> dict[str, list[str]]:
     """What each detector found in the message, keyed by feature symbol."""
     return {symbol: feature.find(text) for symbol, feature in FEATURES.items()}
