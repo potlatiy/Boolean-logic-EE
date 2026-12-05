@@ -347,6 +347,31 @@ table.tt { width: 100%; border-collapse: separate; border-spacing: 0; font: 13px
 .summary b { color: var(--ink); }
 .r-term { color: var(--faint); }
 
+/* Things to try */
+.more {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; padding: 8px 12px; border-radius: 12px; text-align: left;
+  border: 1px dashed var(--blue-200); background: var(--blue-50); color: var(--blue-700); font-size: 13px; font-weight: 600;
+  white-space: nowrap; transition: background .2s, border-color .2s;
+}
+.more:hover, .more[aria-expanded="true"] { background: var(--blue-100); border-color: var(--blue-300); }
+.more small { font-size: 12px; font-weight: 400; color: var(--blue-600); }
+.more .chev { margin-left: auto; transition: transform .25s var(--ease); }
+.more[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.chat-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tray { position: absolute; inset: 0; z-index: 3; background: var(--surface); overflow-y: auto; padding: 16px 20px 18px; animation: rise .3s var(--ease) both; }
+.tray-head { display: flex; align-items: flex-start; gap: 12px; }
+.tray-head b { display: block; font-size: 15px; font-weight: 600; }
+.tray-head small { display: block; font-size: 12.5px; color: var(--muted); }
+.tray-close { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--hair); color: var(--ink-2);
+  font-size: 18px; line-height: 1; flex: none; transition: background .2s; }
+.tray-close:hover { background: var(--hair-2); }
+.t-title { font: 700 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--blue-600); margin: 18px 0 7px; }
+.t-item { display: block; width: 100%; text-align: left; border: 1px solid var(--hair); background: #fff; border-radius: 14px;
+  padding: 9px 12px; margin-bottom: 6px; transition: border-color .2s, background .2s; }
+.t-item:hover { border-color: var(--blue-200); background: var(--blue-50); }
+.t-text { display: block; font-size: 13.5px; color: var(--ink); }
+.t-shows { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
@@ -379,10 +404,23 @@ table.tt { width: 100%; border-collapse: separate; border-spacing: 0; font: 13px
       <div><b>Chat with the bot</b><small>Runs the same code as the experiment</small></div>
       <span class="status">local</span>
     </div>
-    <div class="messages" id="messages" aria-live="polite"></div>
+    <div class="chat-body">
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="tray" id="tray" hidden>
+        <div class="tray-head">
+          <div><b>Things to try</b><small>Each message shows one idea. Click one to send it.</small></div>
+          <button class="tray-close" id="trayClose" type="button" aria-label="Close">×</button>
+        </div>
+        <div id="trayList"></div>
+      </div>
+    </div>
     <div class="examples">
       <div class="hint">Try a real message <span class="key"><i class="spam"></i>human said spam <i class="ham"></i>not spam</span></div>
       <div class="chips" id="chips"></div>
+      <button class="more" id="moreBtn" type="button" aria-expanded="false" aria-controls="tray" hidden>
+        More things to try <small id="moreCount"></small>
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+      </button>
     </div>
     <form class="composer" id="composer" autocomplete="off">
       <input id="input" maxlength="2000" placeholder="Type any message and press Enter…" aria-label="Message">
@@ -624,6 +662,31 @@ function buildChips() {
   }
 }
 
+function buildTray() {
+  const groups = state.model.try || [];
+  const count = groups.reduce((n, g) => n + g.items.length, 0);
+  if (!count) return;
+  $("#trayList").replaceChildren(...groups.map((group) => el("div", {},
+    el("div", { class: "t-title", text: group.group }),
+    group.items.map((item) => el("button", { class: "t-item", type: "button",
+      onclick: () => { closeTray(); send(item.text, null, item.shows); } },
+      el("span", { class: "t-text", text: item.text }),
+      el("span", { class: "t-shows", text: item.shows }))))));
+  $("#moreCount").textContent = `· ${count} ideas`;
+  $("#moreBtn").hidden = false;
+}
+
+function openTray() {
+  $("#tray").hidden = false;
+  $("#moreBtn").setAttribute("aria-expanded", "true");
+  $("#tray").scrollTop = 0;
+}
+
+function closeTray() {
+  $("#tray").hidden = true;
+  $("#moreBtn").setAttribute("aria-expanded", "false");
+}
+
 function botBubble(entry, onclick) {
   const rule = currentRule();
   const a = entry.analysis;
@@ -643,7 +706,8 @@ function pairNode(entry) {
   const select = () => { state.selected = entry.id; renderMessages(false); setTab("live"); paint(true); };
   const user = el("div", { class: "bubble user" + (entry.animUser ? " enter" : ""), onclick: select, title: "Replay how the bot thought about this" },
     entry.text,
-    entry.line ? el("div", { class: "meta", text: `Real message (dataset line ${entry.line}) · a human said ${entry.label === "spam" ? "spam" : "not spam"}` }) : null);
+    entry.line ? el("div", { class: "meta", text: `Real message (dataset line ${entry.line}) · a human said ${entry.label === "spam" ? "spam" : "not spam"}` })
+      : entry.note ? el("div", { class: "meta", text: `Shows: ${entry.note}` }) : null);
   let bot;
   if (entry.error) bot = el("div", { class: "bubble bot error", text: entry.error });
   else if (!entry.analysis) bot = el("div", { class: "bubble bot typing" + (entry.animUser ? " enter" : ""), "aria-label": "thinking" },
@@ -660,8 +724,8 @@ function renderMessages(scrollToEnd) {
   box.scrollTop = scrollToEnd ? box.scrollHeight : top;
 }
 
-async function send(text, example = null) {
-  const entry = { id: state.nextId++, text, label: example?.label ?? null, line: example?.line ?? null,
+async function send(text, example = null, note = null) {
+  const entry = { id: state.nextId++, text, label: example?.label ?? null, line: example?.line ?? null, note,
                   analysis: null, error: null, animUser: true, animBot: false };
   state.entries.push(entry);
   state.selected = entry.id;
@@ -688,7 +752,8 @@ function renderMessageView(a) {
     const picks = [0, 3].map((i) => state.model?.examples?.[i]).filter(Boolean);
     box.replaceChildren("No message yet. Type one in the chat, or try: ",
       ...picks.map((ex) => el("button", { class: "chip", type: "button", onclick: () => send(ex.text, ex) },
-        el("span", { class: "d " + ex.label }), ex.title)));
+        el("span", { class: "d " + ex.label }), ex.title)),
+      state.model?.try?.length ? el("button", { class: "chip", type: "button", onclick: openTray }, "More ideas…") : null);
     return;
   }
   const chars = Array.from(a.text);  // code points, matching the server's positions
@@ -1167,6 +1232,9 @@ async function init() {
     if (selectedEntry()?.analysis) paint(true);
   });
   window.addEventListener("resize", syncTrack);
+  $("#moreBtn").addEventListener("click", () => ($("#tray").hidden ? openTray() : closeTray()));
+  $("#trayClose").addEventListener("click", closeTray);
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeTray(); });
   $("#composer").addEventListener("submit", (event) => {
     event.preventDefault();
     const input = $("#input");
@@ -1183,6 +1251,7 @@ async function init() {
   }
   if (!state.model.dataset) showBanner("The dataset is not available, so experiment numbers are hidden. Run python experiment.py once with internet.");
   buildChips();
+  buildTray();
   renderMessages(false);
   renderTable();
   renderExperiment();

@@ -32,6 +32,14 @@ def test_examples_show_every_outcome():
     assert outcomes == {"TP", "TN", "FP", "FN"}
 
 
+def test_things_to_try_give_the_listed_answers():
+    items = [item for group in app.TRY_THESE for item in group["items"]]
+    assert len(items) == 14
+    for item in items:
+        result = app.analyse(item["text"])
+        assert {key: r["spam"] for key, r in result["rules"].items()} == item["spam"], item["text"]
+
+
 @needs_corpus
 def test_examples_are_real_corpus_lines():
     by_line = {m.index: m for m in dataset.load()}

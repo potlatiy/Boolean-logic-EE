@@ -44,13 +44,25 @@ TN = U - (A | P)    # U \ (A ∪ P)
 
 A local web app with a chat box for the bot and a live picture of how it thinks. No Telegram token or internet is needed once the dataset has been downloaded.
 
-- **Start it:** double-click `Start demo.command` in Finder, or run `python app.py`. It opens http://127.0.0.1:8000 in your browser. Close the Terminal window (or press Ctrl+C) to stop it.
-- **Chat (left):** type a message or click one of the five real dataset messages (one for each outcome: obvious spam, a normal message, a false alarm and two kinds of missed spam). The bot answers in a plain sentence, for example "It uses spam words ("claim", "prize") and contains a long number and a price", with the Boolean working underneath. Click any earlier message to replay how it decided.
+- **Start it:** open the **Boolean Spam Bot** Mac app (see below), double-click `Start demo.command` in Finder, or run `python app.py`. The last two open http://127.0.0.1:8000 in your browser. Close the Terminal window (or press Ctrl+C) to stop them.
+- **Chat (left):** type a message or click one of the five real dataset messages (one for each outcome: obvious spam, a normal message, a false alarm and two kinds of missed spam). **More things to try** opens 14 made-up messages, each showing one idea. They are listed with the bot's answers and a suggested demo order in [docs/demo-questions.md](docs/demo-questions.md). The bot answers in a plain sentence, for example "It uses spam words ("claim", "prize") and contains a long number and a price", with the Boolean working underneath. Click any earlier message to replay how it decided.
 - **How it decides tab (right):** an animated picture of the thinking, read from left to right. (1) Perceive: the message is asked each yes/no question in turn ("Does it sound like spam?", "Does it ask you to click, call or pay?"), and the words that set each bit light up. (2) Reason: current flows only along wires that carry a 1, through the OR gate and then the AND gate, while the working fills in step by step underneath. (3) Act: the verdict with the reason in plain words, whether a human agreed, and the truth-table row the message landed in. Hover over a question to see the words it found. Turn on **Slow motion** to play it at half speed while you explain it.
 - **Rule switch:** flip between the main rule `K ∧ (L ∨ N ∨ C)` and **+ Capitals** `K ∧ (L ∨ N ∨ C ∨ U)` to see an extra OR input change the verdicts.
 - **Test results tab:** a summary in plain words, then accuracy, precision, recall, F1, the Venn diagram of A and P, the truth table with the number of real messages in each row, and the two rules side by side. These are computed by the same code as `experiment.py`.
 
 The app ([app.py](app.py) and [app/index.html](app/index.html)) calls `features.py` and `rules.py` directly, so it always makes the same decisions as the experiment. `tests/test_app.py` checks this.
+
+### Mac app
+
+**Boolean Spam Bot.app** runs the demo in its own window, with its own Dock icon, instead of a browser tab. It starts `app.py` from this folder on a free port when it opens and stops it when you quit, so it always runs the current code. The View menu has zoom (⌘+ / ⌘− / ⌘0) for a projector and Enter Full Screen (⌃⌘F).
+
+Build it and install it in /Applications (needs the Xcode Command Line Tools for `swiftc`):
+
+```bash
+macapp/build.sh --install
+```
+
+The app remembers where this folder is, so run the build again if you move the folder. The source is in [macapp/](macapp/): `main.swift` (the window), `make_icon.swift` (draws the icon) and `Info.plist`.
 
 ## Short version for the essay
 

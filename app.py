@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import threading
+import time
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -46,6 +48,50 @@ EXAMPLES = [
              "txt HORO followed by ur star sign, e. g. HORO ARIES"},
 ]
 
+# Made-up messages for a demo, each showing one idea (the "Things to try" panel and
+# docs/demo-questions.md). "spam" is what the bot answers under each rule;
+# tests/test_app.py checks these are the real answers.
+TRY_THESE = [
+    {"group": "The basics", "items": [
+        {"text": "WIN a FREE prize! Txt CLAIM to 87121 now",
+         "shows": "spam words and a long number: both sides of the AND are yes", "spam": {"main": 1, "caps": 1}},
+        {"text": "Are we still meeting for lunch tomorrow?",
+         "shows": "every answer is no", "spam": {"main": 0, "caps": 0}},
+        {"text": "Congratulations! You've won £500. Call 09061234567 to claim",
+         "shows": "a number and a price at once: the OR only needs one", "spam": {"main": 1, "caps": 1}},
+    ]},
+    {"group": "Only one side is yes, so the AND says no", "items": [
+        {"text": "Call me on 07700900123 when you get home",
+         "shows": "a phone number, but no spam words", "spam": {"main": 0, "caps": 0}},
+        {"text": "Is the free trial still on? I want to win this time",
+         "shows": "spam words, but nothing to click, call or pay", "spam": {"main": 0, "caps": 0}},
+        {"text": "The concert tickets cost £25 each, see you there",
+         "shows": "a price on its own is not enough", "spam": {"main": 0, "caps": 0}},
+    ]},
+    {"group": "Each OR input on its own", "items": [
+        {"text": "Claim your reward at www.bonus-offers.com",
+         "shows": "spam through the link (L)", "spam": {"main": 1, "caps": 1}},
+        {"text": "Txt STOP to 85023 to win",
+         "shows": "spam through the long number (N)", "spam": {"main": 1, "caps": 1}},
+        {"text": "Free entry, only £1.50 per week",
+         "shows": "spam through the price (C)", "spam": {"main": 1, "caps": 1}},
+    ]},
+    {"group": "Where the bot gets it wrong", "items": [
+        {"text": "I won the free tickets! Ring me on 07812345678",
+         "shows": "false alarm: a friend's message that matches the rule", "spam": {"main": 1, "caps": 1}},
+        {"text": "Your parcel is waiting. Confirm delivery at parcel-track.net",
+         "shows": "missed: a scam with no spam words", "spam": {"main": 0, "caps": 0}},
+        {"text": "Y0u have w0n a fr33 pr1ze, c@ll 09061701461",
+         "shows": "missed: misspellings get past exact word matching", "spam": {"main": 0, "caps": 0}},
+    ]},
+    {"group": "Main rule vs + Capitals (switch the rule)", "items": [
+        {"text": "URGENT! WINNER! You are our lucky winner, reply now",
+         "shows": "not spam under the main rule, spam with + Capitals", "spam": {"main": 0, "caps": 1}},
+        {"text": "OMG the NEW phone looks AMAZING, got a free upgrade",
+         "shows": "the cost of + Capitals: a normal message becomes a false alarm", "spam": {"main": 0, "caps": 1}},
+    ]},
+]
+
 
 def analyse(text: str) -> dict:
     """Everything the page needs to show how the bot thinks about one message."""
@@ -74,6 +120,7 @@ def build_model() -> dict:
         "features": {s: {"question": f.question} for s, f in FEATURES.items()},
         "keywords": sorted(SPAM_KEYWORDS),
         "examples": EXAMPLES,
+        "try": TRY_THESE,
         "dataset": None,
         "rules": {},
     }
@@ -170,11 +217,26 @@ def make_server(port: int, model: dict) -> ThreadingHTTPServer:
     raise SystemExit(f"Could not find a free port from {port}: {last_error}")
 
 
+def exit_with_parent() -> None:
+    """Stop when the process that started us goes away (used by the Mac app, see macapp/)."""
+    parent = os.getppid()
+
+    def watch() -> None:
+        while os.getppid() == parent:
+            time.sleep(1)
+        os._exit(0)
+
+    threading.Thread(target=watch, daemon=True).start()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Chat with the Boolean spam bot and watch it think.")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=8000, help="0 picks any free port")
     parser.add_argument("--no-browser", action="store_true", help="don't open the browser automatically")
+    parser.add_argument("--watch-parent", action="store_true", help="stop when the program that started this one quits")
     args = parser.parse_args()
+    if args.watch_parent:
+        exit_with_parent()
 
     print("Loading the rules and the 5,574 test messages ...")
     server = make_server(args.port, build_model())
