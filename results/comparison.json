@@ -1,0 +1,540 @@
+[
+  {
+    "trained_on": "odd",
+    "tested_on": "even",
+    "test_messages": 2797,
+    "outcomes": {
+      "main": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 263,
+        "fp": 4,
+        "fn": 101,
+        "tn": 2429,
+        "accuracy": 0.9624597783339293,
+        "precision": 0.9850187265917603,
+        "recall": 0.7225274725274725,
+        "f1": 0.8335974643423137
+      },
+      "best": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 318,
+        "fp": 7,
+        "fn": 46,
+        "tn": 2426,
+        "accuracy": 0.98105112620665,
+        "precision": 0.9784615384615385,
+        "recall": 0.8736263736263736,
+        "f1": 0.9230769230769231
+      },
+      "bits_bayes": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 318,
+        "fp": 7,
+        "fn": 46,
+        "tn": 2426,
+        "accuracy": 0.98105112620665,
+        "precision": 0.9784615384615385,
+        "recall": 0.8736263736263736,
+        "f1": 0.9230769230769231
+      },
+      "words_bayes": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 337,
+        "fp": 16,
+        "fn": 27,
+        "tn": 2417,
+        "accuracy": 0.9846263854129425,
+        "precision": 0.9546742209631728,
+        "recall": 0.9258241758241759,
+        "f1": 0.9400278940027895
+      }
+    },
+    "best_rule": "N ∨ (K ∧ L) ∨ (K ∧ C) ∨ (L ∧ C)",
+    "bits_bayes_rule": "N ∨ (K ∧ L) ∨ (K ∧ C) ∨ (L ∧ C)",
+    "bits_bayes_is_best": true,
+    "bits_bayes_train_errors": 51,
+    "train_limit": 51,
+    "agreement": {
+      "both_right": 2719,
+      "only_boolean_right": 25,
+      "only_bayes_right": 35,
+      "both_wrong": 18
+    },
+    "unseen_spam": 17,
+    "unseen_caught": 8,
+    "row0_ham": 2326,
+    "row0_ham_flagged": 14,
+    "unseen_examples": [
+      {
+        "line": 166,
+        "text": "BangBabes Ur order is on the way. U SHOULD receive a Service Msg 2 download UR content. If U do not, GoTo wap. bangb. tv on UR mobile internet/service menu",
+        "caught": true,
+        "reasons": [
+          [
+            "mobile",
+            2.9612
+          ],
+          [
+            "service",
+            2.9612
+          ],
+          [
+            "wap",
+            2.5896
+          ],
+          [
+            "content",
+            2.5896
+          ]
+        ]
+      },
+      {
+        "line": 732,
+        "text": "Email AlertFrom: Jeri StewartSize: 2KBSubject: Low-cost prescripiton drvgsTo listen to email call 123",
+        "caught": false,
+        "reasons": [
+          [
+            "listen",
+            -1.0992
+          ],
+          [
+            "email",
+            -0.9657
+          ],
+          [
+            "to",
+            0.0506
+          ],
+          [
+            "low",
+            0.2871
+          ]
+        ]
+      },
+      {
+        "line": 752,
+        "text": "Do you realize that in about 40 years, we'll have thousands of old ladies running around with tattoos?",
+        "caught": false,
+        "reasons": [
+          [
+            "around",
+            -2.4538
+          ],
+          [
+            "about",
+            -1.8292
+          ],
+          [
+            "do",
+            -1.8037
+          ],
+          [
+            "that",
+            -1.7135
+          ]
+        ]
+      },
+      {
+        "line": 816,
+        "text": "U were outbid by simonwatson5120 on the Shinco DVD Plyr. 2 bid again, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT",
+        "caught": true,
+        "reasons": [
+          [
+            "ac",
+            2.9261
+          ],
+          [
+            "dvd",
+            2.9261
+          ],
+          [
+            "bid",
+            1.6733
+          ],
+          [
+            "sms",
+            1.6733
+          ]
+        ]
+      }
+    ],
+    "vocabulary": 5415,
+    "strongest_spam": [
+      [
+        "claim",
+        5.1073
+      ],
+      [
+        "prize",
+        4.8514
+      ],
+      [
+        "www",
+        4.8088
+      ],
+      [
+        "won",
+        4.7414
+      ],
+      [
+        "guaranteed",
+        4.5355
+      ],
+      [
+        "uk",
+        4.4767
+      ],
+      [
+        "ppm",
+        4.276
+      ],
+      [
+        "cs",
+        4.1583
+      ],
+      [
+        "pobox",
+        4.1157
+      ],
+      [
+        "txt",
+        4.0127
+      ],
+      [
+        "valid",
+        3.9759
+      ],
+      [
+        "rate",
+        3.9759
+      ]
+    ],
+    "strongest_ham": [
+      [
+        "gt",
+        -3.8238
+      ],
+      [
+        "lt",
+        -3.8073
+      ],
+      [
+        "i'll",
+        -3.5524
+      ],
+      [
+        "still",
+        -3.4142
+      ],
+      [
+        "later",
+        -3.4018
+      ],
+      [
+        "he",
+        -3.2539
+      ],
+      [
+        "going",
+        -3.2539
+      ],
+      [
+        "lor",
+        -3.2393
+      ],
+      [
+        "ok",
+        -3.1388
+      ],
+      [
+        "she",
+        -3.0802
+      ],
+      [
+        "much",
+        -3.0452
+      ],
+      [
+        "already",
+        -3.0271
+      ]
+    ]
+  },
+  {
+    "trained_on": "even",
+    "tested_on": "odd",
+    "test_messages": 2777,
+    "outcomes": {
+      "main": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 271,
+        "fp": 1,
+        "fn": 112,
+        "tn": 2393,
+        "accuracy": 0.9593086064097948,
+        "precision": 0.9963235294117647,
+        "recall": 0.7075718015665796,
+        "f1": 0.8274809160305342
+      },
+      "best": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 333,
+        "fp": 1,
+        "fn": 50,
+        "tn": 2393,
+        "accuracy": 0.9816348577601729,
+        "precision": 0.9970059880239521,
+        "recall": 0.8694516971279374,
+        "f1": 0.9288702928870293
+      },
+      "bits_bayes": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 336,
+        "fp": 18,
+        "fn": 47,
+        "tn": 2376,
+        "accuracy": 0.9765934461649262,
+        "precision": 0.9491525423728814,
+        "recall": 0.8772845953002611,
+        "f1": 0.9118046132971507
+      },
+      "words_bayes": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 350,
+        "fp": 14,
+        "fn": 33,
+        "tn": 2380,
+        "accuracy": 0.9830752610731005,
+        "precision": 0.9615384615384616,
+        "recall": 0.9138381201044387,
+        "f1": 0.9370816599732262
+      }
+    },
+    "best_rule": "N ∨ (K ∧ L) ∨ (K ∧ C) ∨ (L ∧ C)",
+    "bits_bayes_rule": "N ∨ C ∨ (K ∧ L)",
+    "bits_bayes_is_best": false,
+    "bits_bayes_train_errors": 54,
+    "train_limit": 53,
+    "agreement": {
+      "both_right": 2695,
+      "only_boolean_right": 31,
+      "only_bayes_right": 35,
+      "both_wrong": 16
+    },
+    "unseen_spam": 18,
+    "unseen_caught": 9,
+    "row0_ham": 2284,
+    "row0_ham_flagged": 12,
+    "unseen_examples": [
+      {
+        "line": 55,
+        "text": "SMS. ac Sptv: The New Jersey Devils and the Detroit Red Wings play Ice Hockey. Correct or Incorrect? End? Reply END SPTV",
+        "caught": true,
+        "reasons": [
+          [
+            "ac",
+            2.836
+          ],
+          [
+            "reply",
+            2.4111
+          ],
+          [
+            "sms",
+            1.3544
+          ],
+          [
+            "or",
+            0.8852
+          ]
+        ]
+      },
+      {
+        "line": 69,
+        "text": "Did you hear about the new \"Divorce Barbie\"? It comes with all of Ken's stuff!",
+        "caught": false,
+        "reasons": [
+          [
+            "did",
+            -3.0162
+          ],
+          [
+            "it",
+            -2.0991
+          ],
+          [
+            "stuff",
+            -1.9002
+          ],
+          [
+            "about",
+            -1.7126
+          ]
+        ]
+      },
+      {
+        "line": 599,
+        "text": "You have an important customer service announcement. Call FREEPHONE 0800 542 0825 now!",
+        "caught": true,
+        "reasons": [
+          [
+            "service",
+            3.647
+          ],
+          [
+            "customer",
+            2.3435
+          ],
+          [
+            "announcement",
+            2.1429
+          ],
+          [
+            "freephone",
+            1.7374
+          ]
+        ]
+      },
+      {
+        "line": 753,
+        "text": "You have an important customer service announcement from PREMIER.",
+        "caught": true,
+        "reasons": [
+          [
+            "service",
+            3.647
+          ],
+          [
+            "customer",
+            2.3435
+          ],
+          [
+            "announcement",
+            2.1429
+          ],
+          [
+            "from",
+            0.7447
+          ]
+        ]
+      }
+    ],
+    "vocabulary": 5343,
+    "strongest_spam": [
+      [
+        "claim",
+        4.9155
+      ],
+      [
+        "prize",
+        4.6818
+      ],
+      [
+        "nokia",
+        4.5408
+      ],
+      [
+        "co",
+        4.51
+      ],
+      [
+        "won",
+        4.51
+      ],
+      [
+        "urgent",
+        4.4782
+      ],
+      [
+        "tone",
+        4.2631
+      ],
+      [
+        "ppm",
+        4.2223
+      ],
+      [
+        "cs",
+        4.1353
+      ],
+      [
+        "awarded",
+        4.1353
+      ],
+      [
+        "pobox",
+        4.0888
+      ],
+      [
+        "p",
+        4.0524
+      ]
+    ],
+    "strongest_ham": [
+      [
+        "lt",
+        -3.776
+      ],
+      [
+        "gt",
+        -3.7598
+      ],
+      [
+        "i'll",
+        -3.3502
+      ],
+      [
+        "he",
+        -3.3378
+      ],
+      [
+        "lor",
+        -3.3252
+      ],
+      [
+        "i'm",
+        -3.0989
+      ],
+      [
+        "da",
+        -3.0501
+      ],
+      [
+        "did",
+        -3.0162
+      ],
+      [
+        "come",
+        -2.9811
+      ],
+      [
+        "later",
+        -2.9447
+      ],
+      [
+        "but",
+        -2.9118
+      ],
+      [
+        "oh",
+        -2.907
+      ]
+    ]
+  }
+]

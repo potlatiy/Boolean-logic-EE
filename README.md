@@ -113,6 +113,21 @@ The full tables are in [results/rule_search.md](results/rule_search.md), and [re
 
 For both scripts, the held-out halves keep every copy of a repeated text in the same half, so no text is in both.
 
+### Boolean rules against a probability-based AI
+
+`python compare_models.py` puts the Boolean rules against Naive Bayes (Bayes' theorem with Laplace smoothing, written from scratch). Every model is trained on one half and tested on the other. It writes [results/comparison.md](results/comparison.md):
+
+| Model | F1, tested on even | F1, tested on odd |
+|---|---|---|
+| Main rule `K ∧ (L ∨ N ∨ C)` | 0.834 | 0.827 |
+| Best Boolean rule on K, L, N, C | 0.923 | 0.929 |
+| Naive Bayes on K, L, N, C | 0.923 | 0.912 |
+| Naive Bayes on every word (about 5,400 words) | 0.940 | 0.937 |
+
+- **On four bits, probability adds nothing a truth table cannot express.** Naive Bayes on K, L, N, C can only ever output one of the 65,536 Boolean rules. On one half it learned exactly the best rule; on the other, its independence assumption led it to a worse one.
+- **Reading every word buys a little.** Naive Bayes on words beats the best Boolean rule by 4 to 10 errors per half, mostly by catching spam no Boolean rule on these inputs can see (17 of the 35 in row 0000, while wrongly flagging 26 of the 4,610 ham there).
+- **It costs explainability.** Its decision is a sum over about 10,800 learned probabilities. Two of the words it trusts most for "not spam", `gt` and `lt`, come from `&lt;#&gt;`, leftover HTML in the corpus that appears only in ham: it learned a quirk of the data, not something about spam.
+
 The tests in [tests/](tests/) check every row of the truth tables. They prove by exhaustion that the factored and unfactored rules are equal (distributive law) and that De Morgan's laws hold.
 
 ## Setup
