@@ -1,0 +1,991 @@
+{
+  "main": {
+    "rule": "",
+    "formula": "",
+    "total": 5574,
+    "tp": 534,
+    "fp": 5,
+    "fn": 213,
+    "tn": 4822,
+    "accuracy": 0.9608898457122353,
+    "precision": 0.9907235621521335,
+    "recall": 0.714859437751004,
+    "f1": 0.8304821150855365
+  },
+  "limit": 104,
+  "keywords": [
+    {
+      "word": "apply",
+      "spam": 30,
+      "ham": 2,
+      "share_spam": 0.9375,
+      "alone_spam": 3,
+      "alone_ham": 2
+    },
+    {
+      "word": "award",
+      "spam": 20,
+      "ham": 1,
+      "share_spam": 0.9523809523809523,
+      "alone_spam": 0,
+      "alone_ham": 1
+    },
+    {
+      "word": "awarded",
+      "spam": 38,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 6,
+      "alone_ham": 0
+    },
+    {
+      "word": "bonus",
+      "spam": 21,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 0,
+      "alone_ham": 0
+    },
+    {
+      "word": "cash",
+      "spam": 66,
+      "ham": 12,
+      "share_spam": 0.8461538461538461,
+      "alone_spam": 9,
+      "alone_ham": 12
+    },
+    {
+      "word": "chat",
+      "spam": 38,
+      "ham": 14,
+      "share_spam": 0.7307692307692307,
+      "alone_spam": 18,
+      "alone_ham": 12
+    },
+    {
+      "word": "claim",
+      "spam": 108,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 3,
+      "alone_ham": 0
+    },
+    {
+      "word": "congrats",
+      "spam": 10,
+      "ham": 9,
+      "share_spam": 0.5263157894736842,
+      "alone_spam": 7,
+      "alone_ham": 9
+    },
+    {
+      "word": "congratulations",
+      "spam": 14,
+      "ham": 1,
+      "share_spam": 0.9333333333333333,
+      "alone_spam": 0,
+      "alone_ham": 1
+    },
+    {
+      "word": "dating",
+      "spam": 17,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 14,
+      "alone_ham": 0
+    },
+    {
+      "word": "entry",
+      "spam": 23,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 0,
+      "alone_ham": 0
+    },
+    {
+      "word": "free",
+      "spam": 174,
+      "ham": 59,
+      "share_spam": 0.7467811158798283,
+      "alone_spam": 57,
+      "alone_ham": 57
+    },
+    {
+      "word": "guaranteed",
+      "spam": 50,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 0,
+      "alone_ham": 0
+    },
+    {
+      "word": "jackpot",
+      "spam": 2,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 0,
+      "alone_ham": 0
+    },
+    {
+      "word": "lucky",
+      "spam": 8,
+      "ham": 9,
+      "share_spam": 0.47058823529411764,
+      "alone_spam": 4,
+      "alone_ham": 9
+    },
+    {
+      "word": "offer",
+      "spam": 27,
+      "ham": 6,
+      "share_spam": 0.8181818181818182,
+      "alone_spam": 5,
+      "alone_ham": 6
+    },
+    {
+      "word": "optout",
+      "spam": 23,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 1,
+      "alone_ham": 0
+    },
+    {
+      "word": "prize",
+      "spam": 84,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 2,
+      "alone_ham": 0
+    },
+    {
+      "word": "prizes",
+      "spam": 3,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 0,
+      "alone_ham": 0
+    },
+    {
+      "word": "reward",
+      "spam": 9,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 2,
+      "alone_ham": 0
+    },
+    {
+      "word": "ringtone",
+      "spam": 29,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 5,
+      "alone_ham": 0
+    },
+    {
+      "word": "ringtones",
+      "spam": 9,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 1,
+      "alone_ham": 0
+    },
+    {
+      "word": "selected",
+      "spam": 25,
+      "ham": 4,
+      "share_spam": 0.8620689655172413,
+      "alone_spam": 0,
+      "alone_ham": 4
+    },
+    {
+      "word": "sexy",
+      "spam": 13,
+      "ham": 12,
+      "share_spam": 0.52,
+      "alone_spam": 4,
+      "alone_ham": 12
+    },
+    {
+      "word": "subscribe",
+      "spam": 3,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 0,
+      "alone_ham": 0
+    },
+    {
+      "word": "tone",
+      "spam": 42,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 1,
+      "alone_ham": 0
+    },
+    {
+      "word": "tones",
+      "spam": 22,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 6,
+      "alone_ham": 0
+    },
+    {
+      "word": "txt",
+      "spam": 155,
+      "ham": 13,
+      "share_spam": 0.9226190476190477,
+      "alone_spam": 20,
+      "alone_ham": 10
+    },
+    {
+      "word": "unsubscribe",
+      "spam": 18,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 8,
+      "alone_ham": 0
+    },
+    {
+      "word": "urgent",
+      "spam": 62,
+      "ham": 7,
+      "share_spam": 0.8985507246376812,
+      "alone_spam": 7,
+      "alone_ham": 7
+    },
+    {
+      "word": "voucher",
+      "spam": 15,
+      "ham": 1,
+      "share_spam": 0.9375,
+      "alone_spam": 3,
+      "alone_ham": 1
+    },
+    {
+      "word": "vouchers",
+      "spam": 21,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 0,
+      "alone_ham": 0
+    },
+    {
+      "word": "win",
+      "spam": 68,
+      "ham": 8,
+      "share_spam": 0.8947368421052632,
+      "alone_spam": 15,
+      "alone_ham": 8
+    },
+    {
+      "word": "winner",
+      "spam": 16,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 2,
+      "alone_ham": 0
+    },
+    {
+      "word": "wins",
+      "spam": 1,
+      "ham": 4,
+      "share_spam": 0.2,
+      "alone_spam": 0,
+      "alone_ham": 4
+    },
+    {
+      "word": "won",
+      "spam": 73,
+      "ham": 0,
+      "share_spam": 1.0,
+      "alone_spam": 4,
+      "alone_ham": 0
+    },
+    {
+      "word": "xxx",
+      "spam": 12,
+      "ham": 24,
+      "share_spam": 0.3333333333333333,
+      "alone_spam": 5,
+      "alone_ham": 21
+    }
+  ],
+  "leave_one_out": [
+    {
+      "word": "award",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "bonus",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "congratulations",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "entry",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "guaranteed",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "jackpot",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "prizes",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "selected",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "subscribe",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "tone",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "vouchers",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "wins",
+      "main_errors": 218,
+      "main_change": 0,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "claim",
+      "main_errors": 219,
+      "main_change": 1,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "optout",
+      "main_errors": 219,
+      "main_change": 1,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "ringtones",
+      "main_errors": 219,
+      "main_change": 1,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "winner",
+      "main_errors": 219,
+      "main_change": 1,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "prize",
+      "main_errors": 220,
+      "main_change": 2,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "reward",
+      "main_errors": 220,
+      "main_change": 2,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "ringtone",
+      "main_errors": 220,
+      "main_change": 2,
+      "limit": 105,
+      "limit_change": 1
+    },
+    {
+      "word": "apply",
+      "main_errors": 221,
+      "main_change": 3,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "won",
+      "main_errors": 221,
+      "main_change": 3,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "tones",
+      "main_errors": 221,
+      "main_change": 3,
+      "limit": 105,
+      "limit_change": 1
+    },
+    {
+      "word": "voucher",
+      "main_errors": 221,
+      "main_change": 3,
+      "limit": 105,
+      "limit_change": 1
+    },
+    {
+      "word": "xxx",
+      "main_errors": 221,
+      "main_change": 3,
+      "limit": 105,
+      "limit_change": 1
+    },
+    {
+      "word": "sexy",
+      "main_errors": 221,
+      "main_change": 3,
+      "limit": 106,
+      "limit_change": 2
+    },
+    {
+      "word": "lucky",
+      "main_errors": 222,
+      "main_change": 4,
+      "limit": 106,
+      "limit_change": 2
+    },
+    {
+      "word": "offer",
+      "main_errors": 223,
+      "main_change": 5,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "awarded",
+      "main_errors": 224,
+      "main_change": 6,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "congrats",
+      "main_errors": 225,
+      "main_change": 7,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "urgent",
+      "main_errors": 225,
+      "main_change": 7,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "unsubscribe",
+      "main_errors": 226,
+      "main_change": 8,
+      "limit": 105,
+      "limit_change": 1
+    },
+    {
+      "word": "cash",
+      "main_errors": 227,
+      "main_change": 9,
+      "limit": 105,
+      "limit_change": 1
+    },
+    {
+      "word": "win",
+      "main_errors": 230,
+      "main_change": 12,
+      "limit": 106,
+      "limit_change": 2
+    },
+    {
+      "word": "dating",
+      "main_errors": 231,
+      "main_change": 13,
+      "limit": 104,
+      "limit_change": 0
+    },
+    {
+      "word": "chat",
+      "main_errors": 236,
+      "main_change": 18,
+      "limit": 105,
+      "limit_change": 1
+    },
+    {
+      "word": "txt",
+      "main_errors": 237,
+      "main_change": 19,
+      "limit": 110,
+      "limit_change": 6
+    },
+    {
+      "word": "free",
+      "main_errors": 259,
+      "main_change": 41,
+      "limit": 104,
+      "limit_change": 0
+    }
+  ],
+  "unseen_spam": [
+    {
+      "line": 55,
+      "text": "SMS. ac Sptv: The New Jersey Devils and the Detroit Red Wings play Ice Hockey. Correct or Incorrect? End? Reply END SPTV"
+    },
+    {
+      "line": 69,
+      "text": "Did you hear about the new \"Divorce Barbie\"? It comes with all of Ken's stuff!"
+    },
+    {
+      "line": 166,
+      "text": "BangBabes Ur order is on the way. U SHOULD receive a Service Msg 2 download UR content. If U do not, GoTo wap. bangb. tv on UR mobile internet/service menu"
+    },
+    {
+      "line": 599,
+      "text": "You have an important customer service announcement. Call FREEPHONE 0800 542 0825 now!"
+    },
+    {
+      "line": 732,
+      "text": "Email AlertFrom: Jeri StewartSize: 2KBSubject: Low-cost prescripiton drvgsTo listen to email call 123"
+    },
+    {
+      "line": 752,
+      "text": "Do you realize that in about 40 years, we'll have thousands of old ladies running around with tattoos?"
+    },
+    {
+      "line": 753,
+      "text": "You have an important customer service announcement from PREMIER."
+    },
+    {
+      "line": 785,
+      "text": "You have an important customer service announcement from PREMIER. Call FREEPHONE 0800 542 0578 now!"
+    },
+    {
+      "line": 816,
+      "text": "U were outbid by simonwatson5120 on the Shinco DVD Plyr. 2 bid again, visit sms. ac/smsrewards 2 end bid notifications, reply END OUT"
+    },
+    {
+      "line": 870,
+      "text": "Hello. We need some posh birds and chaps to user trial prods for champneys. Can i put you down? I need your address and dob asap. Ta r"
+    },
+    {
+      "line": 956,
+      "text": "Filthy stories and GIRLS waiting for your"
+    },
+    {
+      "line": 1431,
+      "text": "For sale - arsenal dartboard. Good condition but no doubles or trebles!"
+    },
+    {
+      "line": 1501,
+      "text": "SMS. ac JSco: Energy is high, but u may not know where 2channel it. 2day ur leadership skills r strong. Psychic? Reply ANS w/question. End? Reply END JSCO"
+    },
+    {
+      "line": 1778,
+      "text": "Call FREEPHONE 0800 542 0578 now!"
+    },
+    {
+      "line": 2248,
+      "text": "Hi ya babe x u 4goten bout me?' scammers getting smart..Though this is a regular vodafone no, if you respond you get further prem rate msg/subscription. Other nos used also. Beware!"
+    },
+    {
+      "line": 2559,
+      "text": "This message is brought to you by GMW Ltd. and is not connected to the"
+    },
+    {
+      "line": 2775,
+      "text": "How come it takes so little time for a child who is afraid of the dark to become a teenager who wants to stay out all night?"
+    },
+    {
+      "line": 2824,
+      "text": "ROMCAPspam Everyone around should be responding well to your presence since you are so warm and outgoing. You are bringing in a real breath of sunshine."
+    },
+    {
+      "line": 2864,
+      "text": "Adult 18 Content Your video will be with you shortly"
+    },
+    {
+      "line": 2966,
+      "text": "Do you ever notice that when you're driving, anyone going slower than you is an idiot and everyone driving faster than you is a maniac?"
+    },
+    {
+      "line": 3303,
+      "text": "RCT' THNQ Adrian for U text. Rgds Vatian"
+    },
+    {
+      "line": 3423,
+      "text": "Welcome! Please reply with your AGE and GENDER to begin. e.g 24M"
+    },
+    {
+      "line": 3531,
+      "text": "Xmas & New Years Eve tickets are now on sale from the club, during the day from 10am till 8pm, and on Thurs, Fri & Sat night this week. They're selling fast!"
+    },
+    {
+      "line": 3743,
+      "text": "2/2 146tf150p"
+    },
+    {
+      "line": 3914,
+      "text": "You have an important customer service announcement. Call FREEPHONE 0800 542 0825 now!"
+    },
+    {
+      "line": 4145,
+      "text": "In The Simpsons Movie released in July 2007 name the band that died at the start of the film? A-Green Day, B-Blue Day, C-Red Day. (Send A, B or C)"
+    },
+    {
+      "line": 4250,
+      "text": "accordingly. I repeat, just text the word ok on your mobile phone and send"
+    },
+    {
+      "line": 4474,
+      "text": "3. You have received your mobile content. Enjoy"
+    },
+    {
+      "line": 4507,
+      "text": "Mobile Club: Choose any of the top quality items for your mobile. 7cfca1a"
+    },
+    {
+      "line": 4822,
+      "text": "Check Out Choose Your Babe Videos @ sms.shsex.netUN fgkslpoPW fgkslpo"
+    },
+    {
+      "line": 4915,
+      "text": "Goal! Arsenal 4 (Henry, 7 v Liverpool 2 Henry scores with a simple shot from 6 yards from a pass by Bergkamp to give Arsenal a 2 goal margin after 78 mins."
+    },
+    {
+      "line": 4932,
+      "text": "Hi, the SEXYCHAT girls are waiting for you to text them. Text now for a great night chatting. send STOP to stop this service"
+    },
+    {
+      "line": 5123,
+      "text": "PRIVATE! Your 2003 Account Statement for 078"
+    },
+    {
+      "line": 5384,
+      "text": "You have 1 new message. Call 0207-083-6089"
+    },
+    {
+      "line": 5452,
+      "text": "Latest News! Police station toilet stolen, cops have nothing to go on!"
+    }
+  ],
+  "better_perception": [
+    {
+      "chosen_on": "odd",
+      "tested_on": "even",
+      "test_messages": 2797,
+      "new_keywords": [
+        {
+          "word": "www",
+          "spam": 45,
+          "ham": 0
+        },
+        {
+          "word": "service",
+          "spam": 28,
+          "ham": 3
+        },
+        {
+          "word": "ppm",
+          "spam": 26,
+          "ham": 0
+        },
+        {
+          "word": "pobox",
+          "spam": 22,
+          "ham": 0
+        },
+        {
+          "word": "shows",
+          "spam": 21,
+          "ham": 2
+        },
+        {
+          "word": "code",
+          "spam": 19,
+          "ham": 0
+        },
+        {
+          "word": "rate",
+          "spam": 19,
+          "ham": 0
+        },
+        {
+          "word": "valid",
+          "spam": 19,
+          "ham": 0
+        },
+        {
+          "word": "chance",
+          "spam": 18,
+          "ham": 2
+        },
+        {
+          "word": "camera",
+          "spam": 14,
+          "ham": 1
+        },
+        {
+          "word": "private",
+          "spam": 14,
+          "ham": 1
+        },
+        {
+          "word": "landline",
+          "spam": 13,
+          "ham": 0
+        },
+        {
+          "word": "orange",
+          "spam": 13,
+          "ham": 0
+        },
+        {
+          "word": "services",
+          "spam": 13,
+          "ham": 1
+        },
+        {
+          "word": "video",
+          "spam": 13,
+          "ham": 1
+        }
+      ],
+      "main_before": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 263,
+        "fp": 4,
+        "fn": 101,
+        "tn": 2429,
+        "accuracy": 0.9624597783339293,
+        "precision": 0.9850187265917603,
+        "recall": 0.7225274725274725,
+        "f1": 0.8335974643423137
+      },
+      "main_after": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 287,
+        "fp": 4,
+        "fn": 77,
+        "tn": 2429,
+        "accuracy": 0.9710404004290311,
+        "precision": 0.9862542955326461,
+        "recall": 0.7884615384615384,
+        "f1": 0.8763358778625955
+      },
+      "limit_before": 53,
+      "limit_after": 51,
+      "best_before": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 318,
+        "fp": 7,
+        "fn": 46,
+        "tn": 2426,
+        "accuracy": 0.98105112620665,
+        "precision": 0.9784615384615385,
+        "recall": 0.8736263736263736,
+        "f1": 0.9230769230769231
+      },
+      "best_after": {
+        "rule": "",
+        "formula": "",
+        "total": 2797,
+        "tp": 320,
+        "fp": 7,
+        "fn": 44,
+        "tn": 2426,
+        "accuracy": 0.9817661780479084,
+        "precision": 0.9785932721712538,
+        "recall": 0.8791208791208791,
+        "f1": 0.9261939218523878
+      }
+    },
+    {
+      "chosen_on": "even",
+      "tested_on": "odd",
+      "test_messages": 2777,
+      "new_keywords": [
+        {
+          "word": "www",
+          "spam": 53,
+          "ham": 2
+        },
+        {
+          "word": "box",
+          "spam": 33,
+          "ham": 1
+        },
+        {
+          "word": "nokia",
+          "spam": 32,
+          "ham": 0
+        },
+        {
+          "word": "service",
+          "spam": 26,
+          "ham": 1
+        },
+        {
+          "word": "ppm",
+          "spam": 23,
+          "ham": 0
+        },
+        {
+          "word": "draw",
+          "spam": 21,
+          "ham": 2
+        },
+        {
+          "word": "pobox",
+          "spam": 20,
+          "ham": 0
+        },
+        {
+          "word": "landline",
+          "spam": 19,
+          "ham": 2
+        },
+        {
+          "word": "latest",
+          "spam": 17,
+          "ham": 1
+        },
+        {
+          "word": "video",
+          "spam": 16,
+          "ham": 1
+        },
+        {
+          "word": "collection",
+          "spam": 14,
+          "ham": 0
+        },
+        {
+          "word": "weekly",
+          "spam": 14,
+          "ham": 0
+        },
+        {
+          "word": "delivery",
+          "spam": 13,
+          "ham": 0
+        },
+        {
+          "word": "info",
+          "spam": 13,
+          "ham": 0
+        },
+        {
+          "word": "mob",
+          "spam": 13,
+          "ham": 0
+        }
+      ],
+      "main_before": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 271,
+        "fp": 1,
+        "fn": 112,
+        "tn": 2393,
+        "accuracy": 0.9593086064097948,
+        "precision": 0.9963235294117647,
+        "recall": 0.7075718015665796,
+        "f1": 0.8274809160305342
+      },
+      "main_after": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 299,
+        "fp": 1,
+        "fn": 84,
+        "tn": 2393,
+        "accuracy": 0.9693914296002881,
+        "precision": 0.9966666666666667,
+        "recall": 0.7806788511749347,
+        "f1": 0.8755490483162518
+      },
+      "limit_before": 51,
+      "limit_after": 48,
+      "best_before": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 333,
+        "fp": 1,
+        "fn": 50,
+        "tn": 2393,
+        "accuracy": 0.9816348577601729,
+        "precision": 0.9970059880239521,
+        "recall": 0.8694516971279374,
+        "f1": 0.9288702928870293
+      },
+      "best_after": {
+        "rule": "",
+        "formula": "",
+        "total": 2777,
+        "tp": 334,
+        "fp": 1,
+        "fn": 49,
+        "tn": 2393,
+        "accuracy": 0.9819949585884048,
+        "precision": 0.9970149253731343,
+        "recall": 0.8720626631853786,
+        "f1": 0.9303621169916435
+      }
+    }
+  ]
+}

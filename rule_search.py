@@ -18,7 +18,7 @@ The search answers four questions for the essay:
      gets, so this limit comes from the encoding, not from the logic.
   4. Does the best rule still win on messages it was not chosen on?
      It is chosen on the odd-numbered lines and tested on the even ones,
-     and the other way round.
+     and the other way round (every copy of a repeated text in one half).
 
 With the fifth input U there are 2^32 (about 4.3 billion) rules, too many to
 list, so the best one is found with a shortcut: sort the 32 rows by their share
@@ -240,9 +240,24 @@ def simplest_expression(column: Column, inputs=INPUTS) -> str:
 
 # ── Testing on unseen messages ───────────────────────────────────────────────
 
+def split_halves(messages) -> dict[str, list]:
+    """Two halves of the corpus, "odd" and "even", by the line of each text's first copy.
+
+    Some texts appear several times in the corpus. Every copy of a text goes to
+    the same half, so nothing in the test half was seen while choosing.
+    """
+    first_line = {}
+    for m in messages:
+        first_line.setdefault(m.text, m.index)
+    return {
+        "odd": [m for m in messages if first_line[m.text] % 2],
+        "even": [m for m in messages if not first_line[m.text] % 2],
+    }
+
+
 def split_half(messages, bits, metric: str = "f1") -> list[dict]:
     """Choose the best rule on half the corpus, then score it on the other half."""
-    halves = {"odd": [m for m in messages if m.index % 2], "even": [m for m in messages if not m.index % 2]}
+    halves = split_halves(messages)
     main = column_of(MAIN_RULE)
     results = []
     for chosen_on, tested_on in (("odd", "even"), ("even", "odd")):
@@ -351,7 +366,9 @@ def build_report(r: dict) -> str:
     out.append("## 6. Does the best rule hold up on messages it was not chosen on?\n")
     out.append(
         "The best rule above was picked by looking at all the messages, so it could simply fit this corpus. "
-        "Here it is chosen (by F1) on one half of the lines and tested on the other half:\n")
+        "Here it is chosen (by F1) on one half of the corpus and tested on the other half. The halves are the "
+        "odd and even lines, except that every copy of a repeated text goes to the half of its first copy, "
+        "so no text is in both:\n")
     rows = []
     for s in r["split_half"]:
         b, m = s["best"], s["main"]

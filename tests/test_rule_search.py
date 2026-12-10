@@ -80,6 +80,15 @@ def test_least_mistakes_is_what_the_best_rule_makes():
         assert rs.least_mistakes(counts) == fewest
 
 
+def test_a_new_input_never_raises_the_limit():
+    """Adding an input splits every row in two, and min(a + c, b + d) >= min(a, b) + min(c, d)."""
+    rng = random.Random(11)
+    for _ in range(100):
+        counts = random_counts(rng, 16)
+        merged = [(counts[i][0] + counts[i + 1][0], counts[i][1] + counts[i + 1][1]) for i in range(0, 16, 2)]
+        assert rs.least_mistakes(counts) <= rs.least_mistakes(merged)
+
+
 def test_frontier_rules_are_not_beaten_on_both_precision_and_recall():
     rng = random.Random(3)
     counts = random_counts(rng, 8, empty_share=0)
@@ -137,5 +146,6 @@ def test_search_on_the_corpus_agrees_with_the_experiment():
     assert best.fp + best.fn == r["least_mistakes"]   # the best rule reaches the limit
     assert r["best_f1"].f1 > r["main"].f1
     assert r["main_rank_f1"] > 1 and not r["main_on_frontier"]
+    assert r["with_U"]["least_mistakes"] <= r["least_mistakes"]   # U splits every row
     for s in r["split_half"]:
         assert s["best"]["f1"] > s["main"]["f1"]

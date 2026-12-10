@@ -81,7 +81,7 @@ Every rule on these five inputs makes at least 101 errors.
 
 ## 6. Does the best rule hold up on messages it was not chosen on?
 
-The best rule above was picked by looking at all the messages, so it could simply fit this corpus. Here it is chosen (by F1) on one half of the lines and tested on the other half:
+The best rule above was picked by looking at all the messages, so it could simply fit this corpus. Here it is chosen (by F1) on one half of the corpus and tested on the other half. The halves are the odd and even lines, except that every copy of a repeated text goes to the half of its first copy, so no text is in both:
 
 | Chosen on → tested on | Rule chosen | Its errors (F1) on the test half | Main rule's errors (F1) on the test half |
 |---|---|---|---|

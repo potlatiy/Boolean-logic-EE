@@ -102,6 +102,17 @@ Every message lands in one of the 16 rows of the truth table of K, L, N, C, and 
 
 The full tables are in [results/rule_search.md](results/rule_search.md), and [results/rule_space.png](results/rule_space.png) (Figure 3) plots the precision and recall of all 65,536 rules. The shortest expression for each rule is found with the Quine-McCluskey method.
 
+### Where the unavoidable errors come from
+
+`python perception_audit.py` looks at the perception layer, mainly K, which is the union of one set of messages per keyword. It writes [results/perception.md](results/perception.md):
+
+- **Each keyword on its own.** `free` is in 174 spam and 59 ham messages. `xxx` is in more ham (24) than spam (12), because people sign off with kisses.
+- **Taking each keyword out.** Removing `free` adds 41 errors to the main rule but leaves the limit of 104 unchanged: the main rule needs K, the best rule does not.
+- **Spam no input sees.** 35 spam messages have K = L = N = C = 0. Five of them contain a phone number written with spaces, like `0800 542 0825`, which N (an unbroken run of 5+ digits) does not see.
+- **Better keywords.** 15 new keywords chosen on one half and tested on the other cut the main rule's errors by about a quarter (F1 0.83 → 0.88), but lower the limit of any rule by only 2 to 3 errors. More keywords help a rule that depends on K; lowering the limit needs new kinds of input.
+
+For both scripts, the held-out halves keep every copy of a repeated text in the same half, so no text is in both.
+
 The tests in [tests/](tests/) check every row of the truth tables. They prove by exhaustion that the factored and unfactored rules are equal (distributive law) and that De Morgan's laws hold.
 
 ## Setup
