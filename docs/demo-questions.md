@@ -4,7 +4,7 @@ The bot answers every message with **Spam** or **Not spam**, using one rule:
 
 > **Spam = K ∧ (L ∨ N ∨ C)**: it is spam if it *sounds like spam* (K, a spam word) **and** *asks you to act* (L a link, N a long number or C a price).
 
-The messages below each show one idea. In the demo app, open **More things to try** under the chat and click one to send it, or type it yourself. They also work in the Telegram bot, which uses the main rule.
+The messages below each show one idea. In the demo app, open **More things to try** under the chat and click one to send it, or type it yourself. They also work in the Telegram bot, which uses the main rule: send it `/try` for the same list, where tapping a message copies it.
 
 "Main" is the answer under the main rule and "+ Caps" the answer with the **+ Capitals** rule, `K ∧ (L ∨ N ∨ C ∨ U)`. `tests/test_app.py` checks that every answer in these tables is what the code really gives.
 

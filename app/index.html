@@ -573,28 +573,6 @@ const expression = () => currentRule().formula.replace(/^Spam = /, "");
 const clip = (text, n) => { const chars = Array.from(text); return chars.length > n ? chars.slice(0, n - 1).join("") + "…" : text; };
 const speed = () => (state.slow ? 2.2 : 1);   // slow motion stretches every step of the animation
 
-// Plain-English names for the "asks you to act" signs
-const SIGNS = { L: "a link", N: "a long number", C: "a price", U: "words in CAPITALS" };
-const SIGN_NAMES = { L: "link", N: "long number", C: "price", U: "CAPITALS" };
-
-function listWords(items, joiner = "and") {
-  if (items.length <= 1) return items.join("");
-  return items.slice(0, -1).join(", ") + ` ${joiner} ` + items[items.length - 1];
-}
-
-// One or two sentences that say why the bot decided what it did
-function plainReason(a, ruleKey, full) {
-  const rule = state.model.rules[ruleKey];
-  const r = a.rules[ruleKey];
-  const words = listWords(a.evidence.K.slice(0, 3).map((w) => `“${w}”`));
-  const found = listWords(rule.payload.filter((s) => a.bits[s]).map((s) => SIGNS[s]));
-  const none = listWords(rule.payload.map((s) => SIGN_NAMES[s]), "or");
-  if (r.spam) return `It uses spam words (${words}) and contains ${found}.` + (full ? " Both sides are yes, so the AND gate says spam." : "");
-  if (r.or) return `It contains ${found}, but no spam words.` + (full ? " One side is no, so the AND gate lets it through." : "");
-  if (a.bits.K) return `It uses spam words (${words}), but has no ${none}.` + (full ? " One side is no, so the AND gate lets it through." : "");
-  return `No spam words, and no ${none}.` + (full ? " Both sides are no, so it is let through." : "");
-}
-
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
@@ -693,7 +671,7 @@ function botBubble(entry, onclick) {
   const r = a.rules[state.rule];
   const node = el("div", { class: "bubble bot" + (entry.animBot ? " enter" : ""), onclick },
     el("div", { class: "b-verdict " + (r.spam ? "spam" : "ham") }, el("span", { class: "d" }), r.spam ? "Spam" : "Not spam"),
-    el("div", { class: "b-why", text: plainReason(a, state.rule, false) }),
+    el("div", { class: "b-why", text: a.rules[state.rule].reason }),
     el("div", { class: "b-work", text: `${r.working[0]} = ${r.working[r.working.length - 1]}`, title: rule.formula }));
   if (entry.label) {
     const o = outcome(r.spam, entry.label);
@@ -1006,7 +984,7 @@ function renderVerdict(entry, mode, animate = false) {
     : `Truth-table row ${r.row}` }));
   box.replaceChildren(
     el("div", { class: "r-word " + (r.spam ? "spam" : "ham") }, el("span", { class: "r-dot" }), r.spam ? "Spam" : "Not spam"),
-    el("div", { class: "r-body" }, el("p", { class: "r-why", text: plainReason(a, state.rule, true) }), meta));
+    el("div", { class: "r-body" }, el("p", { class: "r-why", text: a.rules[state.rule].reason_full }), meta));
   if (animate) replayAnimation(box, "reveal");
 }
 

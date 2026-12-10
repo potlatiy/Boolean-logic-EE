@@ -110,3 +110,14 @@ def test_model_row_counts_add_up_to_the_experiment(server):
     tp = sum(row["spam"] for row in main["rows"] if row["out"])
     fp = sum(row["ham"] for row in main["rows"] if row["out"])
     assert (tp, fp) == (main["metrics"]["tp"], main["metrics"]["fp"])
+
+
+def test_analysis_carries_the_same_reason_as_the_telegram_bot():
+    import explain
+
+    text = "URGENT! WINNER! You are our lucky winner, reply now"
+    result = app.analyse(text)
+    for key, rule in app.RULES.items():
+        assert result["rules"][key]["reason"] == explain.plain_reason(evidence(text), rule)
+        assert result["rules"][key]["reason_full"] == explain.plain_reason(evidence(text), rule, full=True)
+    assert result["rules"]["main"]["reason"] != result["rules"]["caps"]["reason"]

@@ -50,7 +50,7 @@ A local web app with a chat box for the bot and a live picture of how it thinks.
 - **Rule switch:** flip between the main rule `K ∧ (L ∨ N ∨ C)` and **+ Capitals** `K ∧ (L ∨ N ∨ C ∨ U)` to see an extra OR input change the verdicts.
 - **Test results tab:** a summary in plain words, then accuracy, precision, recall, F1, the Venn diagram of A and P, the truth table with the number of real messages in each row, and the two rules side by side. These are computed by the same code as `experiment.py`.
 
-The app ([app.py](app.py) and [app/index.html](app/index.html)) calls `features.py` and `rules.py` directly, so it always makes the same decisions as the experiment. `tests/test_app.py` checks this.
+The app ([app.py](app.py) and [app/index.html](app/index.html)) calls `features.py` and `rules.py` directly, so it always makes the same decisions as the experiment. `tests/test_app.py` checks this. The "why" sentence under each verdict comes from `plain_reason()` in [explain.py](explain.py), and the example messages live in [demo_messages.py](demo_messages.py); the Telegram bot uses both, so the app and the bot always explain a message the same way.
 
 ### Mac app
 
@@ -129,6 +129,7 @@ Commands:
 | `/start`, `/help` | What the bot does |
 | `/rule` | The full 16-row truth table |
 | `/stats` | The experiment results (run `experiment.py` first) |
+| `/try` | 14 made-up messages that each show one idea, plus 5 real ones (tap to copy) |
 | `/check` | Send as a reply to a message (or `/check some text`) for the full reasoning |
 
 In a private chat the bot explains every message. In a group it only speaks when a message is classified as spam. To let it read group messages, turn off its privacy mode in @BotFather (`/setprivacy` → Disable). `/check` works in groups either way.

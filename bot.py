@@ -16,7 +16,7 @@ from __future__ import annotations
 import logging
 import os
 
-from telegram import Update
+from telegram import BotCommand, Update
 from telegram.constants import ChatType
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
@@ -35,6 +35,10 @@ async def rule(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def stats(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.effective_message.reply_html(explain.format_stats())
+
+
+async def try_these(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    await update.effective_message.reply_html(explain.format_try())
 
 
 async def check(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -62,11 +66,17 @@ async def classify(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await message.reply_html(explain.format_group_warning(message.text))
 
 
+async def set_menu(app: Application) -> None:
+    """Fill Telegram's "/" menu with the bot's commands when it starts."""
+    await app.bot.set_my_commands([BotCommand(name, about) for name, about in explain.COMMANDS])
+
+
 def build_app(token: str) -> Application:
-    app = Application.builder().token(token).build()
+    app = Application.builder().token(token).post_init(set_menu).build()
     app.add_handler(CommandHandler(["start", "help"], start))
     app.add_handler(CommandHandler("rule", rule))
     app.add_handler(CommandHandler("stats", stats))
+    app.add_handler(CommandHandler("try", try_these))
     app.add_handler(CommandHandler("check", check))
     app.add_handler(MessageHandler(filters.UpdateType.MESSAGE & filters.TEXT & ~filters.COMMAND, classify))
     return app
