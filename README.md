@@ -86,6 +86,22 @@ It makes exactly the same decisions as the full project. `tests/test_ee_bot.py` 
 - [results/misclassified.csv](results/misclassified.csv): every false positive and false negative, with its bits.
 - [results/metrics.json](results/metrics.json): the raw numbers.
 
+### Is the main rule the best rule?
+
+Every message lands in one of the 16 rows of the truth table of K, L, N, C, and a Boolean rule is just a choice of 0 or 1 for each row. So there are exactly 2¹⁶ = 65,536 possible rules on these four inputs, and `python rule_search.py` scores every one of them in under a second:
+
+| Rule | Errors | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Main rule `K ∧ (L ∨ N ∨ C)` | 218 | 99.1% | 71.5% | 0.830 |
+| Best rule `N ∨ (K ∧ L) ∨ (K ∧ C) ∨ (L ∧ C)` | 104 | 98.8% | 87.1% | 0.926 |
+
+- The main rule ranks 1,680th of 65,536 by F1. The best rule says spam for a long number on its own, or for any two of the other signs.
+- No rule on these four inputs can make fewer than 104 errors, because 7 rows hold both spam and ham. So of the main rule's 218 errors, 104 come from the encoding (perception) and 114 from the choice of rule (reasoning).
+- The best rule is not just fitted to this corpus: chosen on the odd-numbered lines it scores F1 0.923 on the even ones (main rule 0.834), and the other way round 0.929 (main rule 0.827).
+- With U as well there are 2³² rules. A shortcut (sort the rows by their share of spam and try every cut-off) finds the best one, F1 0.931; the tests check that the shortcut always finds the true best.
+
+The full tables are in [results/rule_search.md](results/rule_search.md), and [results/rule_space.png](results/rule_space.png) (Figure 3) plots the precision and recall of all 65,536 rules. The shortest expression for each rule is found with the Quine-McCluskey method.
+
 The tests in [tests/](tests/) check every row of the truth tables. They prove by exhaustion that the factored and unfactored rules are equal (distributive law) and that De Morgan's laws hold.
 
 ## Setup
