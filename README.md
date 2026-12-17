@@ -128,6 +128,15 @@ For both scripts, the held-out halves keep every copy of a repeated text in the 
 - **Reading every word buys a little.** Naive Bayes on words beats the best Boolean rule by 4 to 10 errors per half, mostly by catching spam no Boolean rule on these inputs can see (17 of the 35 in row 0000, while wrongly flagging 26 of the 4,610 ham there).
 - **It costs explainability.** Its decision is a sum over about 10,800 learned probabilities. Two of the words it trusts most for "not spam", `gt` and `lt`, come from `&lt;#&gt;`, leftover HTML in the corpus that appears only in ham: it learned a quirk of the data, not something about spam.
 
+### Is it chance? Significance tests
+
+`python significance.py` checks the main findings with tests from the Math AI SL syllabus: the χ² test for independence (worked out as a GDC does it, valid only if every expected count is at least 5) and the binomial distribution. It counts each of the 5,171 distinct texts once, because the tests need independent observations. It writes [results/significance.md](results/significance.md):
+
+- **Every input goes with spam.** For each of K, L, N, C and U, χ² on the 2×2 table input × label gives p < 0.001. The report works the test for K out in full: χ² = 2,670.34 with 1 degree of freedom, against a critical value of 3.841. N is the strongest single sign: 501 of the 504 texts with a long number are spam (φ = 0.859).
+- **Naive Bayes' assumption fails.** Inside spam, 4 of the 6 pairs of inputs are not independent (p < 0.05). For example, N and C tend to appear together. Inside ham the inputs are so rare that no pair can be tested.
+- **The best rule really is better than the main rule.** On the half it was not chosen on, it is right on 52 texts where the main rule is wrong, and wrong on only 3 where the main rule is right. If the rules were equally good, that count would follow B(55, 0.5), and p < 0.001. The other half gives 55 to 0.
+- **Naive Bayes on words is not significantly better than the best Boolean rule.** It wins 34 to 20 and 34 to 28 on the texts where exactly one of them is right. The two-tailed binomial p-values are 0.076 and 0.526, so the difference could be chance. That does not prove they are equally good.
+
 The tests in [tests/](tests/) check every row of the truth tables. They prove by exhaustion that the factored and unfactored rules are equal (distributive law) and that De Morgan's laws hold.
 
 ## Setup
